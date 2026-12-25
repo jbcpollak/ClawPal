@@ -188,14 +188,25 @@ def body(canvas, dy=0):
           {p: c for p, c in mirrored(BODY, BODY_Y + dy).items() if p[1] <= 41} | mirrored(BODY[-1:], 41))
 
 
-def paw(x, y, pads=False):
-    """A round 5 x 5 mitt with its top-left at (x, y); pads shows the toe beans."""
-    return art((".FFF.", "FPFPF", "FFFFF", "FPPPF", ".FPF.") if pads else (".FFF.", "FFFFF", "CCCCC", "CCCCC", ".CCC."), x, y)
+def paw(x, y):
+    """A round 5 x 5 mitt with its top-left at (x, y)."""
+    return art((".FFF.", "FFFFF", "CCCCC", "CCCCC", ".CCC."), x, y)
 
 
-def arm(canvas, shoulder, hand, pads=False):
+def arm(canvas, shoulder, hand):
     """An arm from the shoulder to a paw centred on hand."""
-    paint(canvas, limb((shoulder, hand), width=4) | paw(hand[0] - 2, hand[1] - 2, pads))
+    paint(canvas, limb((shoulder, hand), width=4) | paw(hand[0] - 2, hand[1] - 2))
+
+
+def beckon(canvas, side, dy=0, folded=False):
+    """A short raised arm like a maneki-neko's: out from the shoulder, bent up beside the cheek.
+
+    The paw shows its toe beans, or folds forward to beckon. side is "left" or "right"."""
+    part = limb([(15, 34), (11.5, 34), (9, 32.5), (8, 30)], width=4.2)
+    part |= art((".FFFF.", "FFFFFF", "FFFFFF", "CCCCCC", ".CCCC."), 5, 27) if folded else \
+        art((".FFFF.", "FPFFPF", "FFPPFF", "FPPPPF", ".FPPF."), 5, 25)
+    part = {(x, y + dy): c for (x, y), c in part.items()}
+    paint(canvas, part if side == "left" else flip(part))
 
 
 def step(n, values, hold):
@@ -246,12 +257,12 @@ def cloud(canvas, x, y, fill, shade, w=30):
 def happy(c, n):
     beat = n % 12
     hop = (0, -1, -3, -4, -3, -1, 0, -1, -3, -4, -3, -1)[beat]
-    wave = 0 if beat < 6 else 1
-    paint(c, tail(wave * 2, base=(31, 40 + hop)))
+    tip = 38 if beat < 6 else 36  # The tail wags low, clear of the raised arm.
+    paint(c, limb([(31, 39 + hop), (37, 40 + hop), (41, tip + hop)], width=3.4, tip="cream", rings=True))
     paint(c, {(x, y + hop): v for (x, y), v in mirrored(BODY, BODY_Y).items()})
-    arm(c, (15, 34 + hop), (6 - wave, 24 + hop), pads=True)
-    arm(c, (32, 34 + hop), (41 + wave, 24 + hop), pads=True)
-    head(c, dy=hop, eyes="happy", mouth="open")
+    head(c, dy=hop, eyes="happy", mouth="open", whiskers=False)
+    beckon(c, "left", hop, folded=beat in (4, 5, 6, 7))
+    beckon(c, "right", hop, folded=beat in (10, 11, 0, 1))
     if hop <= -3:
         for x, y in ((23, 7), (24, 7), (23, 8), (24, 8), (23, 9), (24, 9), (6, 15), (7, 15), (6, 14), (41, 14), (41, 15), (40, 15)):
             c[x, y] = "gold"
@@ -412,8 +423,8 @@ def sunny(c, n):
     dy = step(n, (0, 1), 12)
     paint(c, tail(step(n, (0, 1, 2, 1), 6)))
     body(c)
-    arm(c, (15, 34), (6, 26 + dy), pads=True)
     head(c, dy=dy, eyes="happy")
+    beckon(c, "left", folded=n // 6 % 2 == 1)
 
 
 def cloudy(c, n):
@@ -422,8 +433,8 @@ def cloudy(c, n):
     cloud(c, 26 - drift, 5, "cloud", "metal", 20)
     paint(c, flip(tail(step(n, (0, 1, 2, 1), 6))))
     body(c)
-    arm(c, (32, 34), (41, 25 if n // 6 % 2 else 26), pads=True)
     head(c, dy=2 - step(n, (0, 1), 12), eyes="blink" if n in (30, 31) else "up")
+    beckon(c, "right", folded=n // 6 % 2 == 1)
 
 
 def rainy(c, n):

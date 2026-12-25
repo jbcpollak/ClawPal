@@ -14,8 +14,8 @@
     "timing": "One 4.8 second loop per state"
   },
   "sourceColorsIncludingTransparency": 16,
-  "uniqueEncodedFrames": 87,
-  "encodedPixelAndPaletteBytes": 105792,
+  "uniqueEncodedFrames": 91,
+  "encodedPixelAndPaletteBytes": 110656,
   "verifiedRoundtripPixels": 1437696,
   "files": {
     "cat_carrying_sheet.png": {
@@ -23,16 +23,16 @@
       "bytes": 4483
     },
     "cat_cloudy_sheet.png": {
-      "sha256": "61133a66a004a190414a450571e66826ae7d5b8f30653a54ada691e961b995a8",
-      "bytes": 5658
+      "sha256": "08d110a69513678d4f448ce441f521c2b5834a4b54318bd42bcce8b47222b7e0",
+      "bytes": 5547
     },
     "cat_error_sheet.png": {
       "sha256": "051c6df70d9ee12b2a0eab784aa1b61bf0cd1578152ef7056e193b27e569e524",
       "bytes": 3919
     },
     "cat_happy_sheet.png": {
-      "sha256": "f5c21eb85315af2aca3e80173be46e5bec8684270cd32860f17e66dcf9eb5934",
-      "bytes": 6511
+      "sha256": "365c5379abc94a1e9af240df78162f8f17e7ba19032a046944f30c03b5b7c7be",
+      "bytes": 6144
     },
     "cat_idle_sheet.png": {
       "sha256": "2ac417091c52b3dd9d660265e4a6a541cf5febaebf65bb72f55e505be6917a99",
@@ -55,8 +55,8 @@
       "bytes": 3374
     },
     "cat_sunny_sheet.png": {
-      "sha256": "a1301bb8a09d03c89e29d75c452eb071da2e23a68806f8f94165bab00badfa40",
-      "bytes": 5660
+      "sha256": "434ac101ff8bb6198424d584ac4dc5bdebf7991b24079233109530f8fc736673",
+      "bytes": 5851
     },
     "cat_thinking_sheet.png": {
       "sha256": "23bcffcea2ae904ccab1993de8156b197f76b87fd3744752c24177f49c09811a",
