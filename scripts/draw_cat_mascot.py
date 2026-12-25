@@ -202,9 +202,10 @@ def beckon(canvas, side, dy=0, folded=False):
     """A short raised arm like a maneki-neko's: out from the shoulder, bent up beside the cheek.
 
     The paw shows its toe beans, or folds forward to beckon. side is "left" or "right"."""
-    part = limb([(15, 34), (11.5, 34), (9, 32.5), (8, 30)], width=4.2)
-    part |= art((".FFFF.", "FFFFFF", "FFFFFF", "CCCCCC", ".CCCC."), 5, 27) if folded else \
-        art((".FFFF.", "FPFFPF", "FFPPFF", "FPPPPF", ".FPPF."), 5, 25)
+    # Slimmer than the paw, or it reads as a flexed bicep.
+    part = limb([(15, 34), (11, 34), (8.5, 32), (8, 29)], width=2.9)
+    part |= art((".FFF.", "FFFFF", "FFFFF", "CCCCC", ".CCC."), 6, 27) if folded else \
+        art((".FFF.", "FPFPF", "FFFFF", "FPPPF", ".FPF."), 6, 25)
     part = {(x, y + dy): c for (x, y), c in part.items()}
     paint(canvas, part if side == "left" else flip(part))
 
