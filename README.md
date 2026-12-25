@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="assets/crab_happy.gif" width="160" alt="ClawPal's pixel crab">
+  <img src="assets/cat_happy.gif" width="160" alt="ClawPal's pixel cat">
 </p>
 
 <h1 align="center">ClawPal for Linux</h1>
 
 <p align="center">
-  An animated pixel crab on a touch display that shows your Linux PC's stats, what's playing, Claude Code
+  An animated pixel cat on a touch display that shows your Linux PC's stats, what's playing, Claude Code
   usage, your 3D printer, the weather and the time.
 </p>
 
@@ -82,8 +82,8 @@ command, the media, printer and Claude Code details, and running outside the con
 
 ## License and credits
 
-Based on ClawPal by MinimalPulse; the pixel crab is MinimalPulse's too, every frame of it. ClawPal's code,
-documentation and crab artwork are GPLv3. The firmware has an [ESP-IDF linking permission](LICENSES/ESP-IDF-exception.txt),
+Based on ClawPal by MinimalPulse, whose mascot is a pixel crab; the pixel cat is this fork's own. ClawPal's code,
+documentation and mascot artwork are GPLv3. The firmware has an [ESP-IDF linking permission](LICENSES/ESP-IDF-exception.txt),
 and plugins built against the plugin SDK may use any licence under the [plugin exception](LICENSES/Plugin-exception.txt).
 See [LICENSE](LICENSE), [NOTICE](NOTICE), the [branding policy](TRADEMARKS.md) and [third-party credits](THIRD_PARTY_NOTICES.md).
 

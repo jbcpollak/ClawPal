@@ -1,6 +1,6 @@
 # ClawPal languages
 
-All ClawPal-owned user-facing text lives in this folder. `en.json` is the source catalog; `pl.json` is the complete Polish translation. Their `display` section holds every device app, weather descriptions, dates, crab captions and connection states; `display_studio` holds the Studio look's calmer wording where it differs.
+All ClawPal-owned user-facing text lives in this folder. `en.json` is the source catalog; `pl.json` is the complete Polish translation. Their `display` section holds every device app, weather descriptions, dates, cat captions and connection states; `display_studio` holds the Studio look's calmer wording where it differs.
 
 Protocol identifiers, JSON field names, commands, file paths, hardware names, diagnostic logs and external content (song titles, task names, SSIDs, locations) are not translated. Numbers and technical units are kept separate from translatable prose.
 
@@ -15,6 +15,6 @@ The display's language is one of its settings (`GET`/`POST /settings`) and stays
 5. Run `python scripts/generate_languages.py`. The build discovers every `languages/*.json` automatically; no source-code registration is needed.
 6. Build and flash the firmware (`python scripts/build-firmware.py --flash /dev/ttyACM0`). Catalogs and fonts are compiled in, so changing JSON on disk does not change a display until it is flashed.
 
-`python scripts/generate_languages.py --check` verifies generated catalogs, lookup keys, placeholder compatibility and glyph coverage. `python tests/simulator/run.py` renders every app with the translations. Inspect them on the 800 × 480 display. Keep crab captions short (roughly 30 characters); use concise labels for device buttons and forecast columns.
+`python scripts/generate_languages.py --check` verifies generated catalogs, lookup keys, placeholder compatibility and glyph coverage. `python tests/simulator/run.py` renders every app with the translations. Inspect them on the 800 × 480 display. Keep cat captions short (roughly 30 characters); use concise labels for device buttons and forecast columns.
 
 Do not edit `firmware/main/language/buddy_language_data.*` or generated font C files by hand. Edit this folder and regenerate instead. The generated sources are committed so ordinary firmware builds do not need the font converter.

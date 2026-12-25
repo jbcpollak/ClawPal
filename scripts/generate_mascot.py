@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Losslessly encode the supplied 48px RGBA sprite sheets for LVGL 8.
+"""Losslessly encode the cat's 48px RGBA sprite sheets for LVGL 8.
 
 Python standard library only. No quantization, interpolation, color correction,
 or source-image rewriting. --check validates generated files without editing.
@@ -40,7 +40,7 @@ def read_rgba_png(path):
         if kind == b"IHDR":
             width, height, depth, color, compression, filtering, interlace = struct.unpack(">IIBBBBB", payload)
             if (depth, color, compression, filtering, interlace) != (8, 6, 0, 0, 0):
-                raise ValueError("Expected the supplied non-interlaced 8-bit RGBA PNGs")
+                raise ValueError("Expected non-interlaced 8-bit RGBA PNGs")
             dimensions = (width, height)
         elif kind == b"IDAT":
             chunks.append(payload)
@@ -72,7 +72,7 @@ def read_rgba_png(path):
 
 
 def generate():
-    sheets = {state: read_rgba_png(SOURCE / f"crab_{state}_sheet.png") for state in STATES}
+    sheets = {state: read_rgba_png(SOURCE / f"cat_{state}_sheet.png") for state in STATES}
     actual_colors = set()
     for data in sheets.values():
         actual_colors.update(tuple(data[i:i+4]) for i in range(0,len(data),4))
@@ -119,11 +119,11 @@ def generate():
     source.extend(["};", ""])
 
     manifest = {
-        "source": "User-supplied krabik_assets and additional project mascot sheets, 2026-10-06",
+        "source": "Drawn by scripts/draw_cat_mascot.py",
         "layout": {"frameWidth": SIZE, "frameHeight": SIZE, "columns": COLUMNS, "rows": ROWS,
                    "frameOrder": "row-major", "framesPerState": COLUMNS * ROWS},
         "encoding": "LVGL 8 INDEXED_4BIT with exact BGRA palette; identical frame buffers shared",
-        "playback": {"fps": 10, "timing": "Implementation choice; source assets did not include timing metadata"},
+        "playback": {"fps": 10, "timing": "One 4.8 second loop per state"},
         "sourceColorsIncludingTransparency": len(actual_colors),
         "uniqueEncodedFrames": len(unique),
         "encodedPixelAndPaletteBytes": sum(map(len, unique)),

@@ -1,10 +1,17 @@
 {
   "ink": "#432321",
-  "red": "#FF6946",
-  "shade": "#EC5639",
-  "peach": "#FFB38B",
+  "fur": "#FF9548",
+  "stripe": "#DB6A2B",
+  "cream": "#FFE6C8",
+  "pink": "#FF8E9B",
   "metal": "#B5BAC4",
   "metal_shadow": "#9099A8",
   "blue": "#448EB9",
-  "gold": "#FFBD55"
+  "sky": "#7DBFDA",
+  "gold": "#FFBD55",
+  "gold_shadow": "#D38A36",
+  "paper": "#FFF0CE",
+  "red": "#E33842",
+  "cloud": "#DEE8EF",
+  "cloud_edge": "#687E96"
 }

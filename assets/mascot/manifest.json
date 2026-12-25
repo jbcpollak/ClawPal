@@ -1,5 +1,5 @@
 {
-  "source": "User-supplied krabik_assets and additional project mascot sheets, 2026-10-06",
+  "source": "Drawn by scripts/draw_cat_mascot.py",
   "layout": {
     "frameWidth": 48,
     "frameHeight": 48,
@@ -11,68 +11,68 @@
   "encoding": "LVGL 8 INDEXED_4BIT with exact BGRA palette; identical frame buffers shared",
   "playback": {
     "fps": 10,
-    "timing": "Implementation choice; source assets did not include timing metadata"
+    "timing": "One 4.8 second loop per state"
   },
   "sourceColorsIncludingTransparency": 16,
-  "uniqueEncodedFrames": 142,
-  "encodedPixelAndPaletteBytes": 172672,
+  "uniqueEncodedFrames": 87,
+  "encodedPixelAndPaletteBytes": 105792,
   "verifiedRoundtripPixels": 1437696,
   "files": {
-    "crab_carrying_sheet.png": {
-      "sha256": "a658c580cf4fff457cdc57bb4ff89f135afe2b039aeb6a5de2a90b0a117d3f31",
-      "bytes": 5352
+    "cat_carrying_sheet.png": {
+      "sha256": "1abf469b8bf8bc1e55005598cadf88b809e8dfc57f05a2675cb9f3c32bc4c841",
+      "bytes": 4483
     },
-    "crab_cloudy_sheet.png": {
-      "sha256": "6a2fd288aae3a5fde8ac3028dcbc11bc0cde68425eeff6d4d0e7c3c9a9b1a425",
-      "bytes": 5998
+    "cat_cloudy_sheet.png": {
+      "sha256": "61133a66a004a190414a450571e66826ae7d5b8f30653a54ada691e961b995a8",
+      "bytes": 5658
     },
-    "crab_error_sheet.png": {
-      "sha256": "5d394ee15b174cd36e81ec9c3db0910c236e4c095564274351130941a01a8326",
-      "bytes": 4694
+    "cat_error_sheet.png": {
+      "sha256": "051c6df70d9ee12b2a0eab784aa1b61bf0cd1578152ef7056e193b27e569e524",
+      "bytes": 3919
     },
-    "crab_happy_sheet.png": {
-      "sha256": "1ae6ec4c1ec8cc7ff26feb5d7453021e3dd4776a50d46dc9a5f1acd52e9adcf9",
-      "bytes": 5739
+    "cat_happy_sheet.png": {
+      "sha256": "f5c21eb85315af2aca3e80173be46e5bec8684270cd32860f17e66dcf9eb5934",
+      "bytes": 6511
     },
-    "crab_idle_sheet.png": {
-      "sha256": "d6526487a8bb326603def10f4f221bb74d780e5a96d7cd84932d47ec1be7fdba",
-      "bytes": 4470
+    "cat_idle_sheet.png": {
+      "sha256": "2ac417091c52b3dd9d660265e4a6a541cf5febaebf65bb72f55e505be6917a99",
+      "bytes": 4130
     },
-    "crab_music_sheet.png": {
-      "sha256": "517651ff2d4ffbee5b112a8eb4c385ef094436e95fe4502b1ec46aefd99d3673",
-      "bytes": 7023
+    "cat_music_sheet.png": {
+      "sha256": "adbcb4b7a1f841751129b61bbd2d49052000a0db60307cbe9dfdcfe9050905fd",
+      "bytes": 4813
     },
-    "crab_night_sheet.png": {
-      "sha256": "375decbe9b206a5347b6bfb884f076de4fddf8bfc535e8d60927a74432d7becf",
-      "bytes": 5528
+    "cat_night_sheet.png": {
+      "sha256": "2ab4896c7b5d997ae3f498a68bb4b6d9df66d07a289779b42724096b55ca886c",
+      "bytes": 5131
     },
-    "crab_rainy_sheet.png": {
-      "sha256": "94030a8bc1c7d922c54af71070bfc59801187fdef91c2416576bcd9203971daf",
-      "bytes": 8421
+    "cat_rainy_sheet.png": {
+      "sha256": "12f2cf39fd5bf4e3161bb92dba5291bf9a12bbd0b31d4ca3978c2efe6da20800",
+      "bytes": 5387
     },
-    "crab_sleeping_sheet.png": {
-      "sha256": "f54882004a4f0cba7fd9888374e8e7f5ca54b96a1c50fab2a8b331a5365b35e8",
-      "bytes": 3973
+    "cat_sleeping_sheet.png": {
+      "sha256": "4159f5419d3b2aa08975c319e1517dbd95a16772813e050aec68e391a4a5ba30",
+      "bytes": 3374
     },
-    "crab_sunny_sheet.png": {
-      "sha256": "e2c3c73e07cf097b487c72830571ad1f48668cd95191a0a2068a4c1d165e6a39",
-      "bytes": 6571
+    "cat_sunny_sheet.png": {
+      "sha256": "a1301bb8a09d03c89e29d75c452eb071da2e23a68806f8f94165bab00badfa40",
+      "bytes": 5660
     },
-    "crab_thinking_sheet.png": {
-      "sha256": "a38f629a5a8906ef3f36cbb41fecae2c09fc0805c56f13df0c95df91f7870466",
-      "bytes": 5048
+    "cat_thinking_sheet.png": {
+      "sha256": "23bcffcea2ae904ccab1993de8156b197f76b87fd3744752c24177f49c09811a",
+      "bytes": 4512
     },
-    "crab_typing_sheet.png": {
-      "sha256": "794af13df1a5f9d670435a712e37adc8b21fb89a85bff792f1ee5a85070bae45",
-      "bytes": 5445
+    "cat_typing_sheet.png": {
+      "sha256": "668a62609b6b95a4e5a0b4014c4c36068b7efef900d00cb6d4916226b2628a90",
+      "bytes": 5512
     },
-    "crab_working_sheet.png": {
-      "sha256": "4d0bcec0739905a8e47cea11d0885c96c56f6d122c8164c4e16120488a5dae43",
-      "bytes": 5654
+    "cat_working_sheet.png": {
+      "sha256": "3e40240588d2078f40badc0f2005aa85b4964c03cdeb18a04b7814a1b3003fc4",
+      "bytes": 5320
     },
     "palette.json": {
-      "sha256": "1a3aa0468224e9f5c492134daeaa2fe0fd3dc7035990d50d522e3ee2791d7486",
-      "bytes": 179
+      "sha256": "b19b618d3665ed308de134449332ad186145e7e9e4935401c145f838a298b23f",
+      "bytes": 341
     }
   }
 }

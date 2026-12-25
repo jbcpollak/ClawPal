@@ -48,5 +48,5 @@ class CatalogChecks(unittest.TestCase):
     def test_studio_wording_compiles_beside_the_base_text(self):
         catalogs.generate(self.root);generated=(self.root/'firmware/main/language/buddy_language_data.c').read_text(encoding='utf-8')
         self.assertIn('[BT_YOUR_APPS_AND_YOUR_CRAB] = studio_0_your_apps_and_your_crab',generated)
-        self.assertIn('text_0_your_apps_and_your_crab[] = "Your apps and your crab"',generated)
+        self.assertIn('text_0_your_apps_and_your_crab[] = "Your apps and your cat"',generated)
 if __name__=='__main__':unittest.main()

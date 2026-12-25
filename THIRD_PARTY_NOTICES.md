@@ -7,8 +7,9 @@ copy belongs to a Linux fork (see README.md); it is not an official ClawPal rele
 
 ## Artwork and integration marks
 
-- **Crab sprite sheets:** original artwork supplied by MinimalPulse, distributed
-  with ClawPal under GPLv3. Preserve authorship. Trademark rights are separate.
+- **Cat sprite sheets:** drawn for this fork by `scripts/draw_cat_mascot.py`, under
+  GPLv3. They replace MinimalPulse's original crab artwork, which this fork no longer
+  ships; it remains in the Git history under GPLv3.
 - **Spotify logo:** Spotify's mark, used to identify the Spotify integration.
   [Brand and design guidelines](https://developer.spotify.com/documentation/design).
   The mark is not licensed under ClawPal's GPL license. No endorsement is claimed.
