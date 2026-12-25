@@ -23,16 +23,16 @@
       "bytes": 4483
     },
     "cat_cloudy_sheet.png": {
-      "sha256": "71ffc0813b2744f51fd4b795f88948203e972de3803bf7ad61f6328d5c8b1bbc",
-      "bytes": 5513
+      "sha256": "9af55f359332c654c348ba79c66779f37b5deee1f1ba9a73805eaa244ff8e06e",
+      "bytes": 5463
     },
     "cat_error_sheet.png": {
       "sha256": "051c6df70d9ee12b2a0eab784aa1b61bf0cd1578152ef7056e193b27e569e524",
       "bytes": 3919
     },
     "cat_happy_sheet.png": {
-      "sha256": "99c23f34d7aa0f3f4ed33c075580e3389cc1e7e625d0d44a6e1f30fcfed1a758",
-      "bytes": 6127
+      "sha256": "34698ae7d10e988732a2db5b36cd52b8cb69a7cfe05edec6303bd69c64c20e3f",
+      "bytes": 6067
     },
     "cat_idle_sheet.png": {
       "sha256": "2ac417091c52b3dd9d660265e4a6a541cf5febaebf65bb72f55e505be6917a99",
@@ -55,8 +55,8 @@
       "bytes": 3374
     },
     "cat_sunny_sheet.png": {
-      "sha256": "cc2c05c710e124ba0b9bb4334ddd299bc5832f36f32212e31b7f2b10f1274566",
-      "bytes": 5782
+      "sha256": "4d553701cdade431ef95f81874697717c0d668c200e50f07077860f7a775be43",
+      "bytes": 5761
     },
     "cat_thinking_sheet.png": {
       "sha256": "23bcffcea2ae904ccab1993de8156b197f76b87fd3744752c24177f49c09811a",
