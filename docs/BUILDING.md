@@ -37,7 +37,7 @@ python scripts/build-firmware.py                         # build into firmware/b
 python scripts/build-firmware.py --flash /dev/ttyACM0    # and flash it
 ```
 
-The mascot is chosen when building: the cat, or the crab with `--mascot crab`. A build carries one mascot's pictures
+The mascot is chosen when building: the orange cat, a grey tabby with `--mascot greycat`, or the crab with `--mascot crab`. A build carries one mascot's pictures
 and captions, so changing it means building and flashing again; saved settings stay. The mascot has nothing to do with
 the look: the looks called Crab and Crab v2 show whichever mascot was built in.
 

@@ -33,6 +33,7 @@ jobs:
           export IDF_COMPONENT_MANAGER=0
           # Each mascot; the cat last, for the artifact.
           python scripts/build-firmware.py --mascot crab
+          python scripts/build-firmware.py --mascot greycat
           python scripts/build-firmware.py --mascot cat
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

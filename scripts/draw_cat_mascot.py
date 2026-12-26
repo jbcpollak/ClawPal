@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Draw the ClawPal cat's sprite sheets.
+"""Draw the ClawPal cats' sprite sheets: the orange tabby and the grey one.
 
 Python standard library only. Each mood is a function of the frame number that stacks
 hand-placed pixel parts; every part gets a one-pixel ink outline. Writes
-assets/mascot/cat/cat_<state>_sheet.png and palette.json; run generate_mascot.py afterwards.
+assets/mascot/<cat|greycat>/<cat|greycat>_<state>_sheet.png and palette.json; run generate_mascot.py afterwards.
 --check compares the pixels without writing.
 """
 
@@ -14,8 +14,6 @@ import struct
 import zlib
 
 from generate_mascot import COLUMNS, ROWS, SIZE, SOURCE, STATES, read_rgba_png
-
-FOLDER = SOURCE / "cat"
 
 FRAMES = COLUMNS * ROWS
 PALETTE = {
@@ -69,8 +67,54 @@ LOAF = ("....FFFFFFFFFFF",
         "SFFFFFFFFFFFFFF",
         "FFFFFFFFFFFFFFF",
         ".FFFFFFFFFFFFFF")
+# The grey tabby's markings: an M on the brow, barred cheeks, flanks and back.
+GREYCAT_SKULL = ("..FFFFFSFFFFF",
+                 ".FFFFFFSSFFFF",
+                 "FFFFFFFSFSFFS",
+                 "FFFFFFFSFFSSS",
+                 "FFFFFFFFFFFFF",
+                 "SSSFFFFFFFFFF",
+                 "FFFFFFFFFFFFF",
+                 "SSSFFFFFFFCCC",
+                 "FFFFFFFFFCCCC",
+                 "SSFFFFFFCCCCC",
+                 ".FFFFFFFCCCCC",
+                 "..FFFFFFFCCCC",
+                 "....FFFFFFCCC")
+GREYCAT_BODY = ("..FFFCCC",
+                ".SSSFCCC",
+                ".FFFFCCC",
+                "SSSFFCCC",
+                "FFFFFFCC",
+                "SSSFFFFF",
+                "FFFIFFFF",
+                "SSFIFFFI",
+                "FFFICCCI",
+                ".FFICCCI")
+GREYCAT_LOAF = ("....FFFSFFFSFFF",
+                "..FFFFFSFFFSFFF",
+                ".SFFFFFSFFFSFFF",
+                ".SFFSFFSFFFSFFF",
+                "FFFFSFFFFFFFFFF",
+                "SSFFSFFFFFFFFFF",
+                "SFFFFFFFFFFFFFF",
+                "FFFFFFFFFFFFFFF",
+                ".FFFFFFFFFFFFFF")
+# What each cat changes from the orange one: colours, then head, body and lying body.
+COATS = {
+    "cat": ({}, SKULL, BODY, LOAF),
+    "greycat": ({"ink": "#262932", "fur": "#8F96A1", "stripe": "#4C525E", "cream": "#F2F1EC", "pink": "#F59AA5"},
+             GREYCAT_SKULL, GREYCAT_BODY, GREYCAT_LOAF),
+}
+ORANGE = dict(PALETTE)
 HEAD_Y = 14
 BODY_Y = 32
+
+
+def wear(coat):
+    global PALETTE, SKULL, BODY, LOAF
+    colors, SKULL, BODY, LOAF = COATS[coat]
+    PALETTE = {**ORANGE, **colors}
 
 
 def art(rows, x, y):
@@ -508,14 +552,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Compare the sheets' pixels without writing")
     args = parser.parse_args()
-    for state in STATES:
-        path, pixels = FOLDER / f"cat_{state}_sheet.png", sheet(state)
+    for coat in COATS:
+        wear(coat)
+        folder = SOURCE / coat
         if not args.check:
-            path.write_bytes(png(pixels))
-        elif not path.exists() or read_rgba_png(path) != pixels:
-            raise SystemExit(f"Sheet differs from its drawing: {path}")
-    if not args.check:
-        (FOLDER / "palette.json").write_text(json.dumps(PALETTE, indent=2) + "\n", encoding="utf-8", newline="\n")
+            folder.mkdir(exist_ok=True)
+        for state in STATES:
+            path, pixels = folder / f"{coat}_{state}_sheet.png", sheet(state)
+            if not args.check:
+                path.write_bytes(png(pixels))
+            elif not path.exists() or read_rgba_png(path) != pixels:
+                raise SystemExit(f"Sheet differs from its drawing: {path}")
+        if not args.check:
+            (folder / "palette.json").write_text(json.dumps(PALETTE, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

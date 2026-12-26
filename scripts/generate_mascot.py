@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Losslessly encode both mascots' 48px RGBA sprite sheets for LVGL 8.
+"""Losslessly encode the mascots' 48px RGBA sprite sheets for LVGL 8.
 
-The firmware compiles in one of them: the cat, or the crab with CLAWPAL_MASCOT_CRAB defined.
+The firmware compiles in one of them: the cat, the grey cat with CLAWPAL_MASCOT_GREYCAT defined, or the crab
+with CLAWPAL_MASCOT_CRAB.
 
 Python standard library only. No quantization, interpolation, color correction,
 or source-image rewriting. --check validates generated files without editing.
@@ -20,6 +21,7 @@ DEST = ROOT / "firmware" / "main" / "assets"
 # How each manifest names its artwork's origin and timing.
 MASCOTS = {
     "cat": ("Drawn by scripts/draw_cat_mascot.py", "One 4.8 second loop per state"),
+    "greycat": ("Drawn by scripts/draw_cat_mascot.py", "One 4.8 second loop per state"),
     "crab": ("User-supplied krabik_assets and additional project mascot sheets, 2026-10-06",
              "Implementation choice; source assets did not include timing metadata"),
 }
