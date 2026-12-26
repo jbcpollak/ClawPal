@@ -179,10 +179,7 @@ def head(canvas, dx=0, dy=0, eyes="open", mouth="smile", ears="up", whiskers=Tru
     if whiskers:
         droop = 1 if ears == "flat" else 0
         for a, b in ((8, 11 + droop), (9, 11), (8, 14 + droop), (9, 14)):
-            if whiskers != "right":  # One side only, where a raised paw covers the other.
-                dots[a + dx, y + b] = "cream"
-            if whiskers != "left":
-                dots[47 - a + dx, y + b] = "cream"
+            dots[a + dx, y + b] = dots[47 - a + dx, y + b] = "cream"
     canvas.update(dots)
 
 
@@ -206,10 +203,10 @@ def beckon(canvas, side, dy=0, folded=False):
     in front of the edge of the cheek.
 
     The paw shows its toe beans, or folds forward to beckon. side is "left" or "right"."""
-    # Slimmer than the paw, or it reads as a flexed bicep.
-    part = limb([(15, 35), (12.5, 34.5), (11, 33), (10.5, 31)], width=2.9)
-    part |= art((".FFF.", "FFFFF", "FFFFF", "CCCCC", ".CCC."), 8, 28) if folded else \
-        art((".FFF.", "FPFPF", "FFFFF", "FPPPF", ".FPF."), 8, 26)
+    # Slimmer than the paw, or it reads as a flexed bicep; the cream mitt stands out on the cheek.
+    part = limb([(16, 36), (14, 35.5), (13, 34)], width=2.9)
+    part |= art((".FFF.", "FFFFF", "FFFFF", "CCCCC", ".CCC."), 11, 31) if folded else \
+        art((".CCC.", "CPCPC", "CCCCC", "CPPPC", ".CCC."), 11, 29)
     part = {(x, y + dy): c for (x, y), c in part.items()}
     paint(canvas, part if side == "left" else flip(part))
 
@@ -265,7 +262,7 @@ def happy(c, n):
     tip = 38 if beat < 6 else 36  # The tail wags low, clear of the raised arm.
     paint(c, limb([(31, 39 + hop), (37, 40 + hop), (41, tip + hop)], width=3.4, tip="cream", rings=True))
     paint(c, {(x, y + hop): v for (x, y), v in mirrored(BODY, BODY_Y).items()})
-    head(c, dy=hop, eyes="happy", mouth="open", whiskers=False)
+    head(c, dy=hop, eyes="happy", mouth="open")
     beckon(c, "left", hop, folded=beat in (4, 5, 6, 7))
     beckon(c, "right", hop, folded=beat in (10, 11, 0, 1))
     if hop <= -3:
@@ -428,7 +425,7 @@ def sunny(c, n):
     dy = step(n, (0, 1), 12)
     paint(c, tail(step(n, (0, 1, 2, 1), 6)))
     body(c)
-    head(c, dy=dy, eyes="happy", whiskers="right")
+    head(c, dy=dy, eyes="happy")
     beckon(c, "left", folded=n // 6 % 2 == 1)
 
 
@@ -438,7 +435,7 @@ def cloudy(c, n):
     cloud(c, 26 - drift, 5, "cloud", "metal", 20)
     paint(c, flip(tail(step(n, (0, 1, 2, 1), 6))))
     body(c)
-    head(c, dy=2 - step(n, (0, 1), 12), eyes="blink" if n in (30, 31) else "up", whiskers="left")
+    head(c, dy=2 - step(n, (0, 1), 12), eyes="blink" if n in (30, 31) else "up")
     beckon(c, "right", folded=n // 6 % 2 == 1)
 
 
