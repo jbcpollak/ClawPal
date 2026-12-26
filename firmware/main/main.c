@@ -11,6 +11,8 @@
 #include "buddy_ui.h"
 #include "buddy_display_power.h"
 #include "buddy_weather.h"
+#include "buddy_lunch_fetch.h"
+#include "buddy_sun.h"
 #include "buddy_settings.h"
 #include "buddy_plugin_host.h"
 #include "esp_app_desc.h"
@@ -89,11 +91,13 @@ static void update_clock(void)
     }
     struct tm local;
     localtime_r(&now, &local);
+    buddy_ui_set_sun_down(!buddy_sun_up(preferences.latitude, preferences.longitude, now));
     char clock_text[16], date_text[96];
     strftime(clock_text, sizeof(clock_text), preferences.use_24h ? "%H:%M" : "%I:%M", &local);
     if (!preferences.use_24h && clock_text[0] == '0') memmove(clock_text, clock_text + 1, strlen(clock_text));
     buddy_date(date_text,sizeof(date_text),&local,preferences.use_24h);
-    buddy_ui_set_clock(clock_text, date_text, BUDDY_NIGHT_RANGE(true, preferences.night_enabled, local.tm_hour, preferences.night_start, preferences.night_end));
+    buddy_ui_set_clock(clock_text, date_text, BUDDY_NIGHT_RANGE(true, preferences.night_enabled, local.tm_hour * 60 + local.tm_min,
+        preferences.night_start * 60, preferences.night_end * 60 + preferences.night_end_minute));
 }
 
 void app_main(void)
@@ -116,6 +120,7 @@ void app_main(void)
     }
     setenv("TZ", timezone, 1);
     tzset();
+    if (buddy_lunch_init() != ESP_OK) ESP_LOGE(TAG, "No memory for the lunch menu");
     buddy_plugins_init();
     board_lvgl_lock(-1);
     buddy_ui_init();

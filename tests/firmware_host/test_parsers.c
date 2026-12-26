@@ -9,6 +9,7 @@
 #include "buddy_settings.h"
 #include "buddy_theme_data.h"
 #include "buddy_weather_parse.h"
+#include "buddy_sun.h"
 #include "buddy_shortcuts.h"
 #include "buddy_shortcut_data.h"
 

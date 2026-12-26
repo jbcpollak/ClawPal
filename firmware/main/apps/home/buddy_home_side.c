@@ -1,9 +1,11 @@
 #include "buddy_home_side.h"
 #include "buddy_app.h"
+#include "buddy_app_icons.h"
 #include "buddy_cats_app.h"
 #include "buddy_clock_font.h"
 #include "buddy_home.h"
 #include "buddy_language_fonts.h"
+#include "buddy_lunch_app.h"
 #include "buddy_theme.h"
 #include "buddy_ui_kit.h"
 #include "buddy_weather.h"
@@ -25,16 +27,23 @@
 #define BOUNCE_MS 800U
 #define CAT_Y 94
 #define HOURS 5
+/* On the far right, inside a cased look's frame. */
+#define BAR_X 786
+#define BAR_W 4
+#define BAR_MS 100U
 #define HOUR_STEP 3
 /* The middle of the clock, which the weather shares. */
 #define MIDDLE_Y 213
 
-typedef enum { SIDE_CLOCK, SIDE_WEATHER, SIDE_CATS, SIDE_COUNT } side_t;
+typedef enum { SIDE_CLOCK, SIDE_WEATHER, SIDE_CATS, SIDE_LUNCH, SIDE_COUNT } side_t;
 
 static struct {
-    lv_obj_t *behind, *weather, *cats, *dots, *dot[SIDE_COUNT];
-    bool on, has_weather;
-    side_t side;
+    lv_obj_t *behind, *weather, *cats, *lunch, *track, *left;
+    bool on;
+    /* The turns, in the shortcuts' order: each lasts while the bar runs from its shortcut's top to the next. */
+    struct { side_t side; int top; } turns[SIDE_COUNT];
+    unsigned count, now;
+    int bottom;
     uint32_t turned, stay;
     /* Today's weather */
     lv_obj_t *sky, *city, *mark, *temperature, *unit, *conditions, *range, *rain;
@@ -47,42 +56,59 @@ static struct {
     buddy_mascot_state_t mood;
     uint32_t mood_since, tapped;
     bool ever_tapped, cheering, known, fed;
+    /* The lunch */
+    lv_obj_t *plate, *meal, *dishes, *aside;
+    bool no_school;
 } side;
 
-bool buddy_home_side_covers(void) { return side.on && side.side != SIDE_CLOCK; }
+static side_t showing(void) { return side.on && side.count ? side.turns[side.now].side : SIDE_CLOCK; }
+bool buddy_home_side_covers(void) { return showing() != SIDE_CLOCK; }
 
-static void show_side(side_t next, uint32_t stay)
+/* What is left of the round: full as the first turn starts, empty as the last one ends. */
+static void draw_bar(void)
 {
-    side.side = next;
+    if (!side.on || !side.count) return;
+    uint32_t passed = lv_tick_elaps(side.turned);
+    if (passed > side.stay) passed = side.stay;
+    int from = side.turns[side.now].top, to = side.now + 1 < side.count ? side.turns[side.now + 1].top : side.bottom;
+    int y = from + (int)((int64_t)(to - from) * passed / side.stay);
+    if (lv_obj_get_style_y(side.left, 0) == y) return;
+    lv_obj_set_y(side.left, y);
+    lv_obj_set_height(side.left, side.bottom - y);
+}
+
+static void show_turn(unsigned turn, uint32_t stay)
+{
+    side.now = turn;
     side.turned = lv_tick_get();
     side.stay = stay;
+    side_t now = showing();
     kit_visible(side.behind, side.on);
-    kit_visible(side.dots, side.on);
-    kit_visible(side.weather, side.on && next == SIDE_WEATHER);
-    kit_visible(side.cats, side.on && next == SIDE_CATS);
-    int count = side.has_weather ? 3 : 2, x = 0;
-    for (int i = 0; i < SIDE_COUNT; ++i) {
-        bool shown = i != SIDE_WEATHER || side.has_weather;
-        kit_visible(side.dot[i], shown);
-        lv_obj_set_style_bg_color(side.dot[i], kit_color((side_t)i == next ? BUDDY_COLOR_ACCENT : BUDDY_COLOR_RULE), 0);
-        if (shown) { lv_obj_set_x(side.dot[i], x); x += 16; }
-    }
-    lv_obj_set_x(side.dots, TEXT_X + (TEXT_W - (count * 16 - 10)) / 2);
+    kit_visible(side.track, side.on);
+    kit_visible(side.left, side.on);
+    kit_visible(side.weather, now == SIDE_WEATHER);
+    kit_visible(side.cats, now == SIDE_CATS);
+    kit_visible(side.lunch, now == SIDE_LUNCH);
+    draw_bar();
 }
 
-static void turn(uint32_t stay)
+static void turn(uint32_t stay) { show_turn(side.count ? (side.now + 1) % side.count : 0, stay); }
+static void turn_clicked(lv_event_t *event) { (void)event; turn(TOUCHED_MS); buddy_home_side_refresh(); }
+
+static side_t side_of(const char *key)
 {
-    side_t next = (side_t)((side.side + 1) % SIDE_COUNT);
-    if (next == SIDE_WEATHER && !side.has_weather) next = SIDE_CATS;
-    show_side(next, stay);
+    return !strcmp(key, "cats") ? SIDE_CATS : !strcmp(key, "lunch") ? SIDE_LUNCH : !strcmp(key, "weather") ? SIDE_WEATHER :
+           !strcmp(key, "clock") ? SIDE_CLOCK : SIDE_COUNT;
 }
-static void turn_clicked(lv_event_t *event) { (void)event; turn(TOUCHED_MS); }
+static bool show_card(side_t card)
+{
+    for (unsigned i = 0; side.on && i < side.count; ++i) if (side.turns[i].side == card) { show_turn(i, TOUCHED_MS); return true; }
+    return false;
+}
 
 bool buddy_home_side_pick(const char *key)
 {
-    side_t next = !strcmp(key, "cats") ? SIDE_CATS : !strcmp(key, "weather") ? SIDE_WEATHER : !strcmp(key, "clock") ? SIDE_CLOCK : SIDE_COUNT;
-    if (!side.on || next == SIDE_COUNT || (next == SIDE_WEATHER && !side.has_weather)) return false;
-    show_side(next, TOUCHED_MS);
+    if (!show_card(side_of(key))) return false;
     buddy_home_side_refresh();
     return true;
 }
@@ -104,8 +130,6 @@ static void short_degrees(char *text, size_t size, float celsius)
     if (!isfinite(celsius)) { snprintf(text, size, "--"); return; }
     snprintf(text, size, "%d\xc2\xb0", (int)lroundf(buddy_weather_temperature(celsius, buddy_ui_env()->settings->weather_fahrenheit)));
 }
-
-static void weather_clicked(lv_event_t *event) { (void)event; buddy_ui_select_app(BUDDY_APP_WEATHER); }
 
 /* Stacks what there is to show and centres it on the clock's middle. */
 static int stack(lv_obj_t *obj, int y, int height)
@@ -245,7 +269,7 @@ static bool bounced(void)
     if (side.ever_tapped && lv_tick_elaps(side.tapped) < BOUNCE_MS) return true;
     side.ever_tapped = true;
     side.tapped = lv_tick_get();
-    show_side(SIDE_CATS, TOUCHED_MS);
+    show_card(SIDE_CATS);
     return false;
 }
 
@@ -269,6 +293,43 @@ static void undo_clicked(lv_event_t *event)
     buddy_home_refresh();
 }
 
+/* ---- The next school lunch ---- */
+static void refresh_lunch(void)
+{
+    buddy_lunch_card_t card;
+    buddy_lunch_card(&card);
+    side.no_school = card.unset;
+    kit_set_label(side.meal, card.heading);
+    kit_set_label(side.dishes, card.items);
+    kit_set_label(side.aside, card.note);
+    kit_visible(side.dishes, card.ready);
+    kit_visible(side.aside, card.note[0] != '\0');
+    /* As large as a long menu allows. */
+    static const lv_font_t *const fonts[] = {&buddy_language_font_32, &buddy_language_font_24, &buddy_language_font_20};
+    int height = 0;
+    for (unsigned i = 0; card.ready && i < 3; ++i) {
+        lv_point_t size;
+        lv_txt_get_size(&size, card.items, fonts[i], 0, 10, TEXT_W, LV_TEXT_FLAG_NONE);
+        lv_obj_set_style_text_font(side.dishes, fonts[i], 0);
+        height = size.y;
+        if (height <= 210) break;
+    }
+    /* Stacked and centred like the weather. */
+    int note = card.note[0] ? 60 : 0, y = MIDDLE_Y - (72 + 48 + height + (height ? 12 : 0) + note) / 2;
+    if (y < 12) y = 12;
+    lv_obj_set_y(side.plate, y);
+    lv_obj_set_y(side.meal, y + 72);
+    lv_obj_set_y(side.dishes, y + 120);
+    lv_obj_set_y(side.aside, y + 120 + height + (height ? 12 : 0));
+}
+
+/* Until a school is chosen, a tap goes to choose it. */
+static void lunch_clicked(lv_event_t *event)
+{
+    if (side.no_school) buddy_lunch_setup();
+    else turn_clicked(event);
+}
+
 /* ---- */
 static lv_obj_t *panel(lv_obj_t *page, lv_event_cb_t clicked)
 {
@@ -285,13 +346,26 @@ static lv_obj_t *centred(lv_obj_t *parent, int y, const lv_font_t *font, uint32_
     return label;
 }
 
+/* Often enough that the bar runs smoothly; the card turns as it reaches the next shortcut. */
+static void run_bar(lv_timer_t *timer)
+{
+    (void)timer;
+    if (!side.on) return;
+    /* While another app is open, the card waits and then gets its whole turn. */
+    if (!lv_obj_is_visible(side.track)) { side.turned = lv_tick_get(); return; }
+    if (lv_tick_elaps(side.turned) >= side.stay) {
+        turn(TURN_MS);
+        buddy_home_side_refresh();
+    } else draw_bar();
+}
+
 void buddy_home_side_create(lv_obj_t *page)
 {
     /* Under the clock, so a tap on it turns the side while its mascot can still be petted. */
     side.behind = panel(page, turn_clicked);
     lv_obj_move_background(side.behind);
 
-    side.weather = panel(page, weather_clicked);
+    side.weather = panel(page, turn_clicked);
     lv_obj_set_style_bg_opa(side.weather, LV_OPA_COVER, 0);
     side.sky = kit_box(side.weather, 0, 26, SIDE_W, 400);
     side.city = centred(side.sky, 0, &buddy_language_font_24, BUDDY_COLOR_MUTED);
@@ -336,22 +410,54 @@ void buddy_home_side_create(lv_obj_t *page)
     lv_obj_set_ext_click_area(side.undo, 8);
     lv_obj_add_event_cb(side.undo, undo_clicked, LV_EVENT_CLICKED, NULL);
 
-    side.dots = kit_box(page, 0, 427, 48, 6);
-    for (unsigned i = 0; i < SIDE_COUNT; ++i) {
-        side.dot[i] = kit_box(side.dots, 0, 0, 6, 6);
-        lv_obj_set_style_bg_opa(side.dot[i], LV_OPA_COVER, 0);
-        lv_obj_set_style_radius(side.dot[i], buddy_theme_round(3), 0);
+    side.lunch = panel(page, lunch_clicked);
+    lv_obj_set_style_bg_opa(side.lunch, LV_OPA_COVER, 0);
+    side.plate = kit_box(side.lunch, (SIDE_W - 56) / 2, 0, 56, 56);
+    const buddy_app_def_t *lunch = buddy_apps_find_key("lunch");
+    if (lunch) buddy_app_icon_create(side.plate, (buddy_app_t)lunch->id, 0, 0, 56);
+    side.meal = centred(side.lunch, 0, &buddy_language_font_24, BUDDY_COLOR_MUTED);
+    side.dishes = centred(side.lunch, 0, &buddy_language_font_32, BUDDY_COLOR_TEXT);
+    lv_label_set_long_mode(side.dishes, LV_LABEL_LONG_WRAP);
+    lv_obj_set_style_text_line_space(side.dishes, 10, 0);
+    side.aside = centred(side.lunch, 0, &buddy_language_font_20, BUDDY_COLOR_MUTED);
+    lv_label_set_long_mode(side.aside, LV_LABEL_LONG_WRAP);
+
+    side.track = kit_box(page, BAR_X, 0, BAR_W, 10);
+    side.left = kit_box(page, BAR_X, 0, BAR_W, 10);
+    lv_obj_t *bars[] = {side.track, side.left};
+    for (unsigned i = 0; i < 2; ++i) {
+        lv_obj_set_style_bg_opa(bars[i], LV_OPA_COVER, 0);
+        lv_obj_set_style_bg_color(bars[i], kit_color(i ? BUDDY_COLOR_ACCENT : BUDDY_COLOR_RULE), 0);
+        lv_obj_set_style_radius(bars[i], buddy_theme_round(2), 0);
+        kit_visible(bars[i], false);
     }
     side.mood = BUDDY_MASCOT_IDLE;
-    show_side(SIDE_CLOCK, TURN_MS);
+    lv_timer_create(run_bar, BAR_MS, NULL);
 }
 
-void buddy_home_side_settings(bool on, bool weather)
+void buddy_home_side_settings(bool on, const char *const *keys, const int *tops, unsigned count, int bottom)
 {
-    if (!side.cats || (side.on == on && side.has_weather == weather)) return;
+    if (!side.cats) return;
+    bool same = side.on == on && side.bottom == bottom;
+    unsigned turns = 0;
+    bool clock = false;
+    /* A clock that is no shortcut still gets its turn, at the end. */
+    for (unsigned i = 0; i <= count && turns < SIDE_COUNT; ++i) {
+        side_t card = i < count ? side_of(keys[i]) : clock ? SIDE_COUNT : SIDE_CLOCK;
+        if (card == SIDE_COUNT) continue;
+        clock = clock || card == SIDE_CLOCK;
+        int top = i < count ? tops[i] : bottom;
+        same = same && turns < side.count && side.turns[turns].side == card && side.turns[turns].top == top;
+        side.turns[turns].side = card;
+        side.turns[turns++].top = top;
+    }
+    if (same && turns == side.count) return;
     side.on = on;
-    side.has_weather = weather;
-    show_side(SIDE_CLOCK, TURN_MS);
+    side.count = turns;
+    side.bottom = bottom;
+    lv_obj_set_y(side.track, turns ? side.turns[0].top : 0);
+    lv_obj_set_height(side.track, turns ? bottom - side.turns[0].top : 0);
+    show_turn(0, TURN_MS);
 }
 
 void buddy_home_side_refresh(void)
@@ -359,6 +465,7 @@ void buddy_home_side_refresh(void)
     if (!side.on) return;
     refresh_weather();
     refresh_cats();
+    refresh_lunch();
 }
 
 void buddy_home_side_tick(void)
@@ -368,11 +475,7 @@ void buddy_home_side_tick(void)
         side.cheering = false;
         refresh_cats();
     }
-    if (lv_tick_elaps(side.turned) >= side.stay) {
-        turn(TURN_MS);
-        buddy_home_side_refresh();
-    }
-    if (side.side != SIDE_CATS) return;
+    if (showing() != SIDE_CATS) return;
     unsigned frame = (lv_tick_elaps(side.mood_since) / BUDDY_MASCOT_FRAME_MS) % BUDDY_MASCOT_FRAME_COUNT;
     buddy_home_mascot_draw(side.cat, &side.frame, side.pixels, &buddy_mascot_frames[side.mood][frame]);
 }

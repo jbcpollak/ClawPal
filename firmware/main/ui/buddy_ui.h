@@ -75,6 +75,8 @@ void buddy_ui_set_connection(buddy_connection_state_t state, const char *ssid,
                              const char *ip, const char *detail);
 void buddy_ui_update_stats(const buddy_stats_t *stats);
 /* Night hours must be derived from valid local time; false while unsynchronized. */
+/* With the setting to dim by the sun, the screen stays bright until this says it is down. */
+void buddy_ui_set_sun_down(bool down);
 void buddy_ui_set_clock(const char *time_text, const char *date_text, bool night_hours);
 void buddy_ui_set_weather(const buddy_weather_t *weather);
 /* Callback must queue immediately; true means queued, not playback confirmed. */

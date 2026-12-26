@@ -7,6 +7,8 @@ typedef enum { BUDDY_DISPLAY_AWAKE, BUDDY_DISPLAY_DIM, BUDDY_DISPLAY_OFF } buddy
 #define BUDDY_NIGHT_RANGE(valid, enabled, hour, start, end) \
     ((valid) && (enabled) && (start)!=(end) && ((start)<(end) ? \
         (hour)>=(start) && (hour)<(end) : (hour)>=(start) || (hour)<(end)))
+/* Dimming by the sun is never dimming while it is up. */
+#define BUDDY_DIM_BEHAVIOR(behavior, by_sun, sun_down) ((by_sun) && !(sun_down) ? 0 : (behavior))
 #define BUDDY_POWER_MODE(pc, night, idle, behavior, delay) \
     (!(pc) && (night) && (idle)>=BUDDY_DISPLAY_IDLE_MS ? BUDDY_DISPLAY_OFF : \
      ((behavior)==2 || ((behavior)==1 && !(pc))) && (idle)>=(delay) ? BUDDY_DISPLAY_DIM : BUDDY_DISPLAY_AWAKE)

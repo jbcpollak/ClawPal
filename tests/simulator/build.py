@@ -62,6 +62,8 @@ def sources():
     files.append(HERE / "sim_wifi.c")
     # The Cats app's saved schedule, in memory.
     files.append(HERE / "sim_cats.c")
+    # The Lunch Menu app's school and menus, invented.
+    files.append(HERE / "sim_lunch.c")
     files.append(HERE / "sim_main.c")
     # Plugins: the host the display runs, a stand-in for its flash and loader, and the example
     # plugins compiled in (plugin_sources).

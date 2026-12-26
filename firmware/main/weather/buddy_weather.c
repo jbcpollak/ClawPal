@@ -4,6 +4,7 @@
 #include "buddy_weather.h"
 #include "buddy_weather_config.h"
 #include "buddy_weather_parse.h"
+#include "buddy_lunch_fetch.h"
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -154,6 +155,7 @@ static void weather_task(void *argument)
                           esp_err_to_name(diagnostic.error), (unsigned)diagnostic.tls_error, (int)(retry_us / 1000000));
             retry_us = success ? RETRY_FIRST_US : retry_us * 2 > RETRY_LAST_US ? RETRY_LAST_US : retry_us * 2;
         }
+        buddy_lunch_poll(online);
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
 }
@@ -163,7 +165,7 @@ esp_err_t buddy_weather_start(void)
     if (weather_lock) return ESP_ERR_INVALID_STATE;
     weather_lock = xSemaphoreCreateMutex();
     if (!weather_lock) return ESP_ERR_NO_MEM;
-    if (xTaskCreate(weather_task, "buddy_weather", 8192, NULL, 2, NULL) != pdPASS) {
+    if (xTaskCreate(weather_task, "buddy_weather", 10240, NULL, 2, NULL) != pdPASS) {
         vSemaphoreDelete(weather_lock);
         weather_lock = NULL;
         return ESP_ERR_NO_MEM;

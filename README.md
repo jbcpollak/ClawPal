@@ -33,6 +33,7 @@ What changed from the original:
 | **Weather** | Fetched by the display from Open-Meteo, for the place you set on the PC |
 | **Clock and timer** | In this PC's time zone and 12/24-hour format |
 | **Cat Schedule** | Whose turn it is to feed the cats, with the time and weather, also on Home; needs no PC ([docs/CATS.md](docs/CATS.md)) |
+| **Lunch Menu** | Your school's next lunches from MySchoolMenus, also on Home; needs no PC ([docs/CATS.md](docs/CATS.md)) |
 | **Wi-Fi** | Joins the display to your Wi-Fi from its own screen |
 
 The firmware also has Codex, Shortcuts, Audio mixer, Screen Pin, plugin and synced-lyrics support from the

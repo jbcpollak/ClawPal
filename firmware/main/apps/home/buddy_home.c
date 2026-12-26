@@ -414,11 +414,10 @@ void buddy_home_apply_settings(const buddy_settings_t *settings)
 {
     if (!home.page) return;
     for (unsigned app = 0; app < BUDDY_APPS_MAX; ++app) if (home.rows[app]) lv_obj_add_flag(home.rows[app], LV_OBJ_FLAG_HIDDEN);
-    /* With Cats among the shortcuts, the left side turns between the clock, the weather and the feeding. */
+    /* With Cats among the shortcuts, the left side takes turns through them. */
     bool cats = false;
     for (unsigned i = 0; i < settings->home_count; ++i)
         cats = cats || (strcmp(settings->home_order[i], "cats") == 0 && buddy_settings_app_on(settings, "cats"));
-    buddy_home_side_settings(cats, settings->weather_enabled);
     /* The desk clock stands in the middle of the cards it takes turns with. */
     if (BOARD_DISPLAY_WIDTH >= 800 && home.week) {
         lv_text_align_t align = cats ? LV_TEXT_ALIGN_CENTER : LV_TEXT_ALIGN_LEFT;
@@ -426,8 +425,8 @@ void buddy_home_apply_settings(const buddy_settings_t *settings)
         lv_obj_set_x(home.date, cats ? 34 : 44); lv_obj_set_style_text_align(home.date, align, 0);
         lv_obj_set_x(home.week, cats ? 78 : 44);
     }
-    /* Room for the dots under the caption. */
-    if (BOARD_DISPLAY_WIDTH >= 800) lv_obj_set_y(home.greeting, cats ? 388 : 400);
+    const char *keys[BUDDY_HOME_SLOTS];
+    int tops[BUDDY_HOME_SLOTS], bottom = 0;
     lv_obj_t *last = NULL;
     const bool tiny = BOARD_DISPLAY_HEIGHT < 400;
     int shown = 0;
@@ -444,8 +443,10 @@ void buddy_home_apply_settings(const buddy_settings_t *settings)
         lv_obj_set_height(row, tiny ? 58 : settings->home_count > 4 ? 70 : 78);
         lv_obj_clear_flag(row, LV_OBJ_FLAG_HIDDEN);
         if (home.lines[app]) { lv_obj_clear_flag(home.lines[app], LV_OBJ_FLAG_HIDDEN); last = home.lines[app]; }
+        if (shown < BUDDY_HOME_SLOTS) { keys[shown] = def->key; tops[shown] = lv_obj_get_style_y(row, 0); bottom = tops[shown] + lv_obj_get_style_height(row, 0); }
         ++shown;
     }
+    buddy_home_side_settings(cats, keys, tops, (unsigned)shown, bottom);
     if (last) lv_obj_add_flag(last, LV_OBJ_FLAG_HIDDEN);
     /* A view holds three rows, so only the first row and rows with two more below them are places
      * to settle. Without shortcuts there is nothing below the clock to scroll to. */

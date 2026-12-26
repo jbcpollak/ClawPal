@@ -370,6 +370,7 @@ static void send_stats(void)
     stats.timestamp_ms = (int64_t)(FILM_EPOCH * 1000 + now_ms);
     buddy_ui_update_stats(&stats);
 }
+static bool sim_night;
 static void update_clock(void)
 {
     time_t now = sim_time(NULL);
@@ -378,7 +379,7 @@ static void update_clock(void)
     strftime(clock_text, sizeof(clock_text), settings.use_24h ? "%H:%M" : "%I:%M", &local);
     if (!settings.use_24h && clock_text[0] == '0') memmove(clock_text, clock_text + 1, strlen(clock_text));
     buddy_date(date_text, sizeof(date_text), &local, settings.use_24h);
-    buddy_ui_set_clock(clock_text, date_text, false);
+    buddy_ui_set_clock(clock_text, date_text, sim_night);
 }
 
 static int music_command_pending, music_sends;
@@ -952,6 +953,8 @@ void sim_set_clock_24h(bool on){settings.use_24h=on;buddy_ui_apply_settings(&set
 void sim_set_home(const char *const *keys,unsigned count){settings.home_count=(uint8_t)count;for(unsigned i=0;i<count;++i)snprintf(settings.home_order[i],sizeof(settings.home_order[i]),"%s",keys[i]);buddy_ui_apply_settings(&settings);live(100);}
 void sim_weather(bool available){weather.available=available;weather.failed=!available;buddy_ui_set_weather(&weather);live(300);}
 void sim_shift_clock(int seconds){clock_offset_s+=seconds;update_clock();live(300);}
+void sim_dim_by_sun(bool down,bool night){settings.dim_by_sun=true;settings.home_dim_seconds=0;settings.offline_app[0]=0;strcpy(settings.offline_app,"home");buddy_ui_apply_settings(&settings);buddy_ui_set_connection(BUDDY_PC_OFFLINE,"","","");buddy_ui_set_sun_down(down);sim_night=night;update_clock();live(300);}
+void sim_touch(int x,int y){tap(x,y,90);live(300);}
 void sim_open_menu(void){buddy_ui_select_app(BUDDY_APP_HOME);live(600);tap(46,H-22,90);live(500);}
 void sim_scroll(void){scroll_page();}
 int sim_width(void){return W;}

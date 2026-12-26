@@ -31,3 +31,9 @@ _Static_assert(!BUDDY_HOME_DARK(true,299999,300000), "Home stays bright until it
 _Static_assert(BUDDY_HOME_DARK(true,300000,300000), "Home goes dark at its delay");
 _Static_assert(!BUDDY_HOME_DARK(false,UINT32_MAX,300000), "Other screens never go dark");
 _Static_assert(!BUDDY_HOME_DARK(true,UINT32_MAX,0), "A zero delay switches Home dimming off");
+
+_Static_assert(BUDDY_POWER_MODE(false,false,3600000,BUDDY_DIM_BEHAVIOR(1,true,false),60000)==BUDDY_DISPLAY_AWAKE, "By the sun, daytime stays bright");
+_Static_assert(BUDDY_POWER_MODE(false,false,60000,BUDDY_DIM_BEHAVIOR(1,true,true),60000)==BUDDY_DISPLAY_DIM, "By the sun, an idle evening dims");
+_Static_assert(BUDDY_POWER_MODE(false,true,60000,BUDDY_DIM_BEHAVIOR(1,true,false),60000)==BUDDY_DISPLAY_OFF, "A summer sunrise does not light the night hours");
+_Static_assert(BUDDY_DIM_BEHAVIOR(1,false,false)==1, "Without the sun the setting stands");
+_Static_assert(BUDDY_NIGHT_RANGE(true,true,0,0,390) && BUDDY_NIGHT_RANGE(true,true,389,0,390) && !BUDDY_NIGHT_RANGE(true,true,390,0,390) && !BUDDY_NIGHT_RANGE(true,true,1439,0,390), "Night range in minutes, midnight to 6:30");

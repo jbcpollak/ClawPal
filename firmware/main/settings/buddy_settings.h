@@ -37,6 +37,10 @@ typedef struct {
     uint16_t dim_after_seconds;
     uint16_t home_dim_seconds; /* Home alone, untouched this long, dims to the darkest; 0 never */
     bool night_enabled;
+    /* Optional in schema 14, off without them: only dim between sunset and sunrise where the weather is
+     * for, a dimmed screen's first tap then only brightening it; and minutes past night_end's hour. */
+    bool dim_by_sun;
+    uint8_t night_end_minute;
     bool show_version; /* Home's footer names the firmware version */
     bool hide_frame; /* cased looks leave off the case: the frame around the screen and the rail along the bottom */
     char language[16];
@@ -55,6 +59,9 @@ bool buddy_settings_restart_needed(const buddy_settings_t *settings);
 /* Displays set up for the cats before Home showed the feeding opened the Cats app by themselves; now Home
  * is their screen. Changes nothing unless the settings are exactly that setup's. */
 void buddy_settings_cats_on_home(buddy_settings_t *settings);
+/* Moves a cats display that still has the hours it was first set up with to dimming by the sun and going dark from
+ * midnight to 6:30, and puts the lunch among its shortcuts. Changes nothing on any other. */
+void buddy_settings_cats_by_sun(buddy_settings_t *settings);
 
 /* Whether a comma-separated key list holds `key`. */
 static inline bool buddy_settings_list_has(const char *list, const char *key)
@@ -73,4 +80,19 @@ static inline bool buddy_settings_list_has(const char *list, const char *key)
 static inline bool buddy_settings_app_on(const buddy_settings_t *settings, const char *key)
 {
     return key && (strcmp(key, "home") == 0 || !buddy_settings_list_has(settings->apps_off, key));
+}
+/* Puts Lunch Menu under Cat Schedule among Home's shortcuts, if there is room; false when nothing changed. */
+static inline bool buddy_settings_lunch_on_home(buddy_settings_t *settings)
+{
+    unsigned at = BUDDY_HOME_SLOTS;
+    for (unsigned i = 0; i < settings->home_count; ++i) {
+        if (!strcmp(settings->home_order[i], "lunch")) return false;
+        if (!strcmp(settings->home_order[i], "cats")) at = i + 1;
+    }
+    if (at == BUDDY_HOME_SLOTS || settings->home_count >= BUDDY_HOME_SLOTS || !buddy_settings_app_on(settings, "lunch")) return false;
+    memmove(settings->home_order[at + 1], settings->home_order[at], (settings->home_count - at) * sizeof(settings->home_order[0]));
+    memset(settings->home_order[at], 0, sizeof(settings->home_order[at]));
+    strcpy(settings->home_order[at], "lunch");
+    ++settings->home_count;
+    return true;
 }

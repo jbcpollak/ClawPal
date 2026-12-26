@@ -32,6 +32,12 @@ void sim_set_clock_24h(bool on);
 void sim_allow_mascot(void);
 /* The weather comes, or its fetch fails. */
 void sim_weather(bool available);
+/* The school's menus come, or their fetch fails. */
+void sim_lunch(bool available);
+/* Dims by the sun, which is up or down, in or out of the night hours, with the PC gone. */
+void sim_dim_by_sun(bool down, bool night);
+/* Touches the screen somewhere. */
+void sim_touch(int x, int y);
 /* Moves the display's clock, which reads 10:24 as scenes start. */
 void sim_shift_clock(int seconds);
 /* Home's shortcuts, by the apps' keys. */

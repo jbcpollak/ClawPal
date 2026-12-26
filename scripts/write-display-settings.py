@@ -58,12 +58,12 @@ def cats_rows(args, parser, accent):
     record = {
         'schema': 14, 'language': 'en', 'theme': args.theme, 'accent': accent, 'show_version': False, 'hide_frame': False,
         'apps_off': ['pc_monitor', 'music', 'codex', 'claude', 'shortcuts', 'audio', 'printer', 'pins'],
-        'home_order': ['cats', 'weather', 'clock'], 'offline_app': 'home',
+        'home_order': ['cats', 'lunch', 'weather', 'clock'], 'offline_app': 'home',
         'use_24h': not args.twelve_hour, 'weather_enabled': True, 'weather_fahrenheit': args.fahrenheit,
         'city': args.city, 'latitude': args.latitude, 'longitude': args.longitude, 'timezone': zone,
-        'dim_behavior': 1, 'dim_after_seconds': 300, 'dim_brightness': 40, 'home_dim_seconds': 0,
-        # The screen goes dark at night until touched; not so late that it hides the morning feeding.
-        'night_enabled': True, 'night_start': 23, 'night_end': 5}
+        'dim_behavior': 1, 'dim_after_seconds': 60, 'dim_brightness': 40, 'home_dim_seconds': 0,
+        # Bright while the sun is up, dimmed after, and dark from midnight to 6:30; a touch brightens it.
+        'dim_by_sun': True, 'night_enabled': True, 'night_start': 0, 'night_end': 6, 'night_end_minute': 30}
     rows = [['display_cfg', 'data', 'string', json.dumps(record, separators=(',', ':'))], ['timezone', 'data', 'string', zone]]
     if args.names:
         names = [name.strip() for name in args.names.split(',')]

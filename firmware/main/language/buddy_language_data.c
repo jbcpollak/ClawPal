@@ -33,6 +33,9 @@ static const char text_0_am[] = "AM";
 static const char text_0_app_cats_description[] = "Whose turn it is to feed them";
 static const char text_0_app_cats_name[] = "Cat Schedule";
 static const char text_0_app_cats_short[] = "Cats";
+static const char text_0_app_lunch_description[] = "What the school serves next";
+static const char text_0_app_lunch_name[] = "Lunch Menu";
+static const char text_0_app_lunch_short[] = "Lunch";
 static const char text_0_app_wifi_description[] = "Join a network for weather and time";
 static const char text_0_app_wifi_name[] = "Wi-Fi";
 static const char text_0_applying_your_new_look[] = "Applying your new look…";
@@ -226,6 +229,25 @@ static const char text_0_lu_minute_limit[] = "%lu-minute limit";
 static const char text_0_lu_recently_working[] = "%lu recently working";
 static const char text_0_lu_recently_working_lu_recorded[] = "%lu recently working / %lu recorded";
 static const char text_0_lu_s_ago[] = "%lu s ago";
+static const char text_0_lunch_change_number[] = "Change the number";
+static const char text_0_lunch_choose[] = "Choose your school";
+static const char text_0_lunch_district[] = "Your district's number";
+static const char text_0_lunch_district_hint[] = "Find your district at myschoolmenus.com. The number is at the end of its address, after organizations/.";
+static const char text_0_lunch_find[] = "Find";
+static const char text_0_lunch_loading[] = "Loading the menu…";
+static const char text_0_lunch_looking[] = "Looking up your schools…";
+static const char text_0_lunch_no_answer[] = "MySchoolMenus didn't answer.";
+static const char text_0_lunch_no_school[] = "Choose your school";
+static const char text_0_lunch_none[] = "No menu yet";
+static const char text_0_lunch_not_found[] = "No schools found for district %s.";
+static const char text_0_lunch_on[] = "Next lunch: %s";
+static const char text_0_lunch_school[] = "School";
+static const char text_0_lunch_source[] = "Menus from MySchoolMenus";
+static const char text_0_lunch_tap_to_choose[] = "Tap to choose your school";
+static const char text_0_lunch_today[] = "Today's lunch";
+static const char text_0_lunch_tomorrow[] = "Tomorrow's lunch";
+static const char text_0_lunch_unavailable[] = "Menu unavailable";
+static const char text_0_lunch_usual[] = "The usual choices";
 static const char text_0_lyrics[] = "Lyrics";
 static const char text_0_lyrics_credit[] = "Lyrics: LRCLIB";
 static const char text_0_lyrics_instrumental[] = "Instrumental, no lyrics";
@@ -627,6 +649,9 @@ static const char text_1_am[] = "AM";
 static const char text_1_app_cats_description[] = "Kto dziś karmi koty";
 static const char text_1_app_cats_name[] = "Karmienie kotów";
 static const char text_1_app_cats_short[] = "Koty";
+static const char text_1_app_lunch_description[] = "Co podaje szkoła";
+static const char text_1_app_lunch_name[] = "Obiady";
+static const char text_1_app_lunch_short[] = "Obiady";
 static const char text_1_app_wifi_description[] = "Sieć dla pogody i czasu";
 static const char text_1_app_wifi_name[] = "Wi-Fi";
 static const char text_1_applying_your_new_look[] = "Wprowadzam nowy wygląd…";
@@ -820,6 +845,25 @@ static const char text_1_lu_minute_limit[] = "Limit na %lu min";
 static const char text_1_lu_recently_working[] = "Ostatnio pracowało: %lu";
 static const char text_1_lu_recently_working_lu_recorded[] = "Ostatnio aktywne: %lu / Zapisane: %lu";
 static const char text_1_lu_s_ago[] = "%lu s temu";
+static const char text_1_lunch_change_number[] = "Zmień numer";
+static const char text_1_lunch_choose[] = "Wybierz szkołę";
+static const char text_1_lunch_district[] = "Numer okręgu szkolnego";
+static const char text_1_lunch_district_hint[] = "Znajdź swój okręg na myschoolmenus.com. Numer jest na końcu adresu, po organizations/.";
+static const char text_1_lunch_find[] = "Szukaj";
+static const char text_1_lunch_loading[] = "Wczytywanie jadłospisu…";
+static const char text_1_lunch_looking[] = "Szukanie Twoich szkół…";
+static const char text_1_lunch_no_answer[] = "MySchoolMenus nie odpowiada.";
+static const char text_1_lunch_no_school[] = "Wybierz szkołę";
+static const char text_1_lunch_none[] = "Brak jadłospisu";
+static const char text_1_lunch_not_found[] = "Nie znaleziono szkół dla okręgu %s.";
+static const char text_1_lunch_on[] = "Następny obiad: %s";
+static const char text_1_lunch_school[] = "Szkoła";
+static const char text_1_lunch_source[] = "Menu z MySchoolMenus";
+static const char text_1_lunch_tap_to_choose[] = "Dotknij, aby wybrać szkołę";
+static const char text_1_lunch_today[] = "Dzisiejszy obiad";
+static const char text_1_lunch_tomorrow[] = "Jutrzejszy obiad";
+static const char text_1_lunch_unavailable[] = "Jadłospis niedostępny";
+static const char text_1_lunch_usual[] = "To, co zawsze";
 static const char text_1_lyrics[] = "Tekst";
 static const char text_1_lyrics_credit[] = "Tekst: LRCLIB";
 static const char text_1_lyrics_instrumental[] = "Utwór instrumentalny, bez tekstu";
@@ -1219,6 +1263,9 @@ const char *const buddy_language_texts[][BT_COUNT] = {
         text_0_app_cats_description,
         text_0_app_cats_name,
         text_0_app_cats_short,
+        text_0_app_lunch_description,
+        text_0_app_lunch_name,
+        text_0_app_lunch_short,
         text_0_app_wifi_description,
         text_0_app_wifi_name,
         text_0_applying_your_new_look,
@@ -1372,6 +1419,25 @@ const char *const buddy_language_texts[][BT_COUNT] = {
         text_0_lu_recently_working,
         text_0_lu_recently_working_lu_recorded,
         text_0_lu_s_ago,
+        text_0_lunch_change_number,
+        text_0_lunch_choose,
+        text_0_lunch_district,
+        text_0_lunch_district_hint,
+        text_0_lunch_find,
+        text_0_lunch_loading,
+        text_0_lunch_looking,
+        text_0_lunch_no_answer,
+        text_0_lunch_no_school,
+        text_0_lunch_none,
+        text_0_lunch_not_found,
+        text_0_lunch_on,
+        text_0_lunch_school,
+        text_0_lunch_source,
+        text_0_lunch_tap_to_choose,
+        text_0_lunch_today,
+        text_0_lunch_tomorrow,
+        text_0_lunch_unavailable,
+        text_0_lunch_usual,
         text_0_lyrics,
         text_0_lyrics_credit,
         text_0_lyrics_instrumental,
@@ -1739,6 +1805,9 @@ const char *const buddy_language_texts[][BT_COUNT] = {
         text_1_app_cats_description,
         text_1_app_cats_name,
         text_1_app_cats_short,
+        text_1_app_lunch_description,
+        text_1_app_lunch_name,
+        text_1_app_lunch_short,
         text_1_app_wifi_description,
         text_1_app_wifi_name,
         text_1_applying_your_new_look,
@@ -1892,6 +1961,25 @@ const char *const buddy_language_texts[][BT_COUNT] = {
         text_1_lu_recently_working,
         text_1_lu_recently_working_lu_recorded,
         text_1_lu_s_ago,
+        text_1_lunch_change_number,
+        text_1_lunch_choose,
+        text_1_lunch_district,
+        text_1_lunch_district_hint,
+        text_1_lunch_find,
+        text_1_lunch_loading,
+        text_1_lunch_looking,
+        text_1_lunch_no_answer,
+        text_1_lunch_no_school,
+        text_1_lunch_none,
+        text_1_lunch_not_found,
+        text_1_lunch_on,
+        text_1_lunch_school,
+        text_1_lunch_source,
+        text_1_lunch_tap_to_choose,
+        text_1_lunch_today,
+        text_1_lunch_tomorrow,
+        text_1_lunch_unavailable,
+        text_1_lunch_usual,
         text_1_lyrics,
         text_1_lyrics_credit,
         text_1_lyrics_instrumental,

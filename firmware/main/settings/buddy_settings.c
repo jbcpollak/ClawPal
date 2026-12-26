@@ -138,6 +138,14 @@ bool buddy_settings_parse(const cJSON *json, buddy_settings_t *out)
             (home_dim && home_dim < BUDDY_HOME_DIM_MIN_SECONDS)) return false;
         value.home_dim_seconds = (uint16_t)home_dim;
     }
+    if (cJSON_GetObjectItemCaseSensitive(json, "night_end_minute")) {
+        int minute;
+        if (!integer(json, "night_end_minute", 0, 59, &minute)) return false;
+        value.night_end_minute = (uint8_t)minute;
+    }
+    const cJSON *by_sun = cJSON_GetObjectItemCaseSensitive(json, "dim_by_sun");
+    if (by_sun && !cJSON_IsBool(by_sun)) return false;
+    value.dim_by_sun = cJSON_IsTrue(by_sun);
     strcpy(value.language,"en");
     if(schema->valueint>=4){
         const cJSON *language=cJSON_GetObjectItemCaseSensitive(json,"language");
@@ -200,6 +208,8 @@ cJSON *buddy_settings_json(const buddy_settings_t *s)
     cJSON_AddBoolToObject(json, "night_enabled", s->night_enabled);
     cJSON_AddNumberToObject(json, "night_start", s->night_start);
     cJSON_AddNumberToObject(json, "night_end", s->night_end);
+    cJSON_AddNumberToObject(json, "night_end_minute", s->night_end_minute);
+    cJSON_AddBoolToObject(json, "dim_by_sun", s->dim_by_sun);
     cJSON_AddStringToObject(json, "offline_app", s->offline_app[0] ? s->offline_app : "clock");
     cJSON_AddBoolToObject(json, "show_version", s->show_version);
     cJSON_AddBoolToObject(json, "hide_frame", s->hide_frame);
@@ -257,6 +267,18 @@ void buddy_settings_cats_on_home(buddy_settings_t *settings)
     settings->home_dim_seconds = 0;
 }
 
+void buddy_settings_cats_by_sun(buddy_settings_t *settings)
+{
+    bool cats = false;
+    for (unsigned i = 0; i < settings->home_count; ++i) cats = cats || !strcmp(settings->home_order[i], "cats");
+    if (!cats || settings->dim_by_sun || strcmp(settings->offline_app, "home") || settings->dim_behavior != 1 || settings->dim_after_seconds != 300 ||
+        settings->home_dim_seconds || !settings->night_enabled || settings->night_start != 23 || settings->night_end != 5 || settings->night_end_minute) return;
+    settings->dim_by_sun = true;
+    settings->dim_after_seconds = 60;
+    settings->night_start = 0; settings->night_end = 6; settings->night_end_minute = 30;
+    buddy_settings_lunch_on_home(settings);
+}
+
 static esp_err_t load_settings(void);
 esp_err_t buddy_settings_init(void)
 {
@@ -281,7 +303,7 @@ static esp_err_t load_settings(void)
         const cJSON *saved_language=cJSON_GetObjectItemCaseSensitive(json,"language");
         if(cJSON_IsString(saved_language)&&!buddy_language_supported(saved_language->valuestring))cJSON_ReplaceItemInObjectCaseSensitive(json,"language",cJSON_CreateString("en"));
         bool valid = buddy_settings_parse(json, &restored); cJSON_Delete(json);
-        if (valid) { buddy_settings_cats_on_home(&restored); current = restored; current.revision = 1; nvs_close(nvs); return ESP_OK; }
+        if (valid) { buddy_settings_cats_on_home(&restored); buddy_settings_cats_by_sun(&restored); current = restored; current.revision = 1; nvs_close(nvs); return ESP_OK; }
     }
     size=sizeof(current.language); nvs_get_str(nvs,"language",current.language,&size);
     if(!buddy_language_supported(current.language))strcpy(current.language,"en");

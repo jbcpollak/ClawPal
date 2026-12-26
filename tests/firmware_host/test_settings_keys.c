@@ -93,7 +93,7 @@ static bool round_trips(const buddy_settings_t *s)
         buddy_settings_parse(json, &again) && !strcmp(again.apps_off, s->apps_off) && again.home_count == s->home_count &&
         !strcmp(again.offline_app, s->offline_app) && !strcmp(again.language, s->language) &&
         again.weather_fahrenheit == s->weather_fahrenheit && again.theme == s->theme &&
-        again.home_dim_seconds == s->home_dim_seconds;
+        again.home_dim_seconds == s->home_dim_seconds && again.dim_by_sun == s->dim_by_sun && again.night_end_minute == s->night_end_minute;
     for (unsigned i = 0; same && i < s->home_count; ++i) same = !strcmp(again.home_order[i], s->home_order[i]);
     cJSON_Delete(json);
     return same;
@@ -115,9 +115,37 @@ static void cats_on_home_checks(void)
     cJSON_Delete(json);
 }
 
+/* The first hours a cats display had give way to the sun's; hours anyone chose stay. */
+static void cats_by_sun_checks(void)
+{
+    buddy_settings_t cats = {.home_count = 3, .home_order = {"cats", "weather", "clock"}, .offline_app = "home", .dim_behavior = 1, .dim_after_seconds = 300,
+        .dim_brightness = 40, .night_enabled = true, .night_start = 23, .night_end = 5, .city = "Weather", .timezone = "UTC0", .language = "en"};
+    buddy_settings_t chosen = cats, before;
+    chosen.night_end = 7; before = chosen;
+    buddy_settings_cats_by_sun(&chosen);
+    check(memcmp(&chosen, &before, sizeof(before)) == 0, "chosen night hours are left alone");
+    buddy_settings_cats_by_sun(&cats);
+    check(cats.dim_by_sun && cats.dim_after_seconds == 60 && cats.night_start == 0 && cats.night_end == 6 && cats.night_end_minute == 30, "a cats display dims by the sun, dark from midnight to 6:30");
+    check(cats.home_count == 4 && !strcmp(cats.home_order[1], "lunch") && !strcmp(cats.home_order[2], "weather") && !strcmp(cats.home_order[3], "clock"), "the lunch joins its shortcuts");
+    check(round_trips(&cats), "dimming by the sun is kept");
+    before = cats; buddy_settings_cats_by_sun(&cats);
+    check(memcmp(&cats, &before, sizeof(before)) == 0 && !buddy_settings_lunch_on_home(&cats), "moving again changes nothing");
+
+    /* New York's sunrise and sunset that day are 7:18 and 16:33 (UTC-5). */
+    const int64_t day = 1798174800; /* 2026-12-25 00:00 there */
+    check(!buddy_sun_up(40.71, -74.01, day + 7 * 3600 + 14 * 60) && buddy_sun_up(40.71, -74.01, day + 7 * 3600 + 22 * 60) &&
+          buddy_sun_up(40.71, -74.01, day + 16 * 3600 + 29 * 60) && !buddy_sun_up(40.71, -74.01, day + 16 * 3600 + 37 * 60), "sunrise and sunset in winter");
+    /* 21 June 2026 (UTC-4): 5:25 and 20:31. */
+    const int64_t june = 1782014400;
+    check(!buddy_sun_up(40.71, -74.01, june + 5 * 3600 + 21 * 60) && buddy_sun_up(40.71, -74.01, june + 5 * 3600 + 29 * 60) &&
+          buddy_sun_up(40.71, -74.01, june + 20 * 3600 + 27 * 60) && !buddy_sun_up(40.71, -74.01, june + 20 * 3600 + 35 * 60), "and in summer");
+    check(buddy_sun_up(78.2, 15.6, june) && !buddy_sun_up(78.2, 15.6, day), "midnight sun and polar night");
+}
+
 static void key_settings_checks(void)
 {
     cats_on_home_checks();
+    cats_by_sun_checks();
     buddy_settings_t parsed;
     /* Every old schema, with every app it could name switched off one at a time, and all on. */
     bool all = true, trips = true;

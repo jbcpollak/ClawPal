@@ -74,6 +74,7 @@ static struct {
     bool active_automatic;
     bool pc_launch_pending;
     uint64_t pc_launch_sequence;
+    bool sun_down;
     bool screen_dimmed, screen_off, night_hours, wake_touch_active;
     bool backlight_attempted, backlight_target_off;
     uint32_t last_touch_tick, power_tick, idle_ms, backlight_attempt_tick;
@@ -278,7 +279,7 @@ static void refresh_display_power(void)
     }
     ui.last_touch_tick = touched;
     ui.home_dark = BUDDY_HOME_DARK(home, ui.home_idle_ms, (uint32_t)view_settings.home_dim_seconds * 1000U);
-    buddy_display_mode_t mode = BUDDY_POWER_MODE(connected, ui.night_hours, ui.idle_ms, view_settings.dim_behavior, (uint32_t)view_settings.dim_after_seconds * 1000U);
+    buddy_display_mode_t mode = BUDDY_POWER_MODE(connected, ui.night_hours, ui.idle_ms, BUDDY_DIM_BEHAVIOR(view_settings.dim_behavior, view_settings.dim_by_sun, ui.sun_down), (uint32_t)view_settings.dim_after_seconds * 1000U);
     if (ui.home_dark && mode == BUDDY_DISPLAY_AWAKE) mode = BUDDY_DISPLAY_DIM;
     bool off = mode == BUDDY_DISPLAY_OFF;
     if (off != ui.screen_off && (!ui.backlight_attempted || off != ui.backlight_target_off ||
@@ -296,9 +297,9 @@ static void refresh_display_power(void)
     if (lv_obj_get_style_bg_opa(ui.dim_overlay, 0) != shade)
         lv_obj_set_style_bg_opa(ui.dim_overlay, shade, 0);
 
-    /* A dark screen's first press only wakes it (Home at its darkest too). Retain a transparent
+    /* A dark screen's first press only wakes it (Home at its darkest too, and one the sun dims). Retain a transparent
      * shield through release so that press cannot trigger an unseen control. */
-    bool shield = off || ui.screen_off || ui.home_dark || ui.wake_touch_active;
+    bool shield = off || ui.screen_off || ui.home_dark || ui.wake_touch_active || (view_settings.dim_by_sun && ui.screen_dimmed);
     if (shield != lv_obj_has_flag(ui.dim_overlay, LV_OBJ_FLAG_CLICKABLE)) {
         if (shield) lv_obj_add_flag(ui.dim_overlay, LV_OBJ_FLAG_CLICKABLE);
         else lv_obj_clear_flag(ui.dim_overlay, LV_OBJ_FLAG_CLICKABLE);
@@ -1043,6 +1044,8 @@ void buddy_ui_update_stats(const buddy_stats_t *stats)
     refresh_footer();
     refresh_visibility();
 }
+
+void buddy_ui_set_sun_down(bool down) { ui.sun_down = down; }
 
 void buddy_ui_set_clock(const char *time_text, const char *date_text, bool night_hours)
 {

@@ -559,7 +559,29 @@
     "cats_look_plain_framed": "Quiet, framed",
     "app_cats_short": "Cats",
     "cats_next_at": "Next feeding %s",
-    "cats_up_next": "Up Next: %s"
+    "cats_up_next": "Up Next: %s",
+    "app_lunch_name": "Lunch Menu",
+    "app_lunch_short": "Lunch",
+    "app_lunch_description": "What the school serves next",
+    "lunch_today": "Today's lunch",
+    "lunch_tomorrow": "Tomorrow's lunch",
+    "lunch_on": "Next lunch: %s",
+    "lunch_usual": "The usual choices",
+    "lunch_none": "No menu yet",
+    "lunch_loading": "Loading the menu…",
+    "lunch_unavailable": "Menu unavailable",
+    "lunch_no_school": "Choose your school",
+    "lunch_school": "School",
+    "lunch_choose": "Choose your school",
+    "lunch_district": "Your district's number",
+    "lunch_district_hint": "Find your district at myschoolmenus.com. The number is at the end of its address, after organizations/.",
+    "lunch_find": "Find",
+    "lunch_looking": "Looking up your schools…",
+    "lunch_not_found": "No schools found for district %s.",
+    "lunch_source": "Menus from MySchoolMenus",
+    "lunch_tap_to_choose": "Tap to choose your school",
+    "lunch_no_answer": "MySchoolMenus didn't answer.",
+    "lunch_change_number": "Change the number"
   },
   "formats": {
     "display": [
@@ -624,7 +646,9 @@
       "cats_rename",
       "cats_thanks",
       "cats_next_at",
-      "cats_up_next"
+      "cats_up_next",
+      "lunch_on",
+      "lunch_not_found"
     ]
   }
 }
