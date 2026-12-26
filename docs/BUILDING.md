@@ -11,6 +11,10 @@ python scripts/build-firmware.py                         # build into firmware/b
 python scripts/build-firmware.py --flash /dev/ttyACM0    # and flash it
 ```
 
+The mascot is chosen when building: the cat, or the crab with `--mascot crab`. A build carries one mascot's pictures
+and captions, so changing it means building and flashing again; saved settings stay. The mascot has nothing to do with
+the look: the looks called Crab and Crab v2 show whichever mascot was built in.
+
 There is one board, the Waveshare ESP32-S3-Touch-LCD-4.3 (`firmware/components/board/include/board_profile.h`),
 and one configuration, `firmware/sdkconfig.defaults`. Either of the board's ports flashes: the **USB** port (the
 PC link, `/dev/ttyACM*` with Espressif's vendor ID 303a) or the **UART** port (a CH343 bridge, vendor 1a86). Stop

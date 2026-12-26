@@ -22,3 +22,14 @@ idf_component_register(
     REQUIRES board esp_wifi esp_netif esp_event esp_http_server esp_http_client nvs_flash json mbedtls lwip esp_timer esp_hw_support
     PRIV_REQUIRES esp_driver_usb_serial_jtag esp_app_format espcoredump esp_partition espressif__elf_loader
 )
+
+# The mascot, cat or crab: its pictures and its captions. scripts/build-firmware.py --mascot sets it.
+if(NOT CLAWPAL_MASCOT)
+    set(CLAWPAL_MASCOT "cat")
+endif()
+if(CLAWPAL_MASCOT STREQUAL "crab")
+    set_property(SOURCE "assets/buddy_mascot.c" "language/buddy_language_data.c" APPEND PROPERTY COMPILE_DEFINITIONS CLAWPAL_MASCOT_CRAB)
+elseif(NOT CLAWPAL_MASCOT STREQUAL "cat")
+    message(FATAL_ERROR "CLAWPAL_MASCOT is cat or crab, not ${CLAWPAL_MASCOT}")
+endif()
+message(STATUS "ClawPal's mascot: ${CLAWPAL_MASCOT}")

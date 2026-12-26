@@ -4,6 +4,25 @@
     "name": "English",
     "direction": "ltr"
   },
+  "display_cat": {
+    "your_apps_and_your_crab": "Your apps and your cat",
+    "click_clack_crab_business": "click clack, cat business",
+    "claw_claw": "meow meow",
+    "crabby_business": "Serious cat business",
+    "just_crabbin_around": "just cattin’ around",
+    "no_thoughts_only_crab": "no thoughts. only cat.",
+    "recharging_the_claws": "recharging the purr",
+    "shhh_crab_is_eeping": "shhh… kitty is eeping",
+    "dreaming_of_warmer_waters": "dreaming of sunny windowsills",
+    "unavailable_for_crab_reasons": "unavailable for cat reasons",
+    "maximum_crab_vibes": "maximum cat vibes",
+    "consulting_the_crab_brain": "consulting the cat brain…",
+    "hmm_clawsome_question": "hmm. pawsome question.",
+    "thinking_very_crabfully": "thinking purrfectly hard",
+    "doing_tiny_crab_things": "doing tiny cat things",
+    "working_my_little_claws_off": "working my little paws off",
+    "a_little_crab_hello": "A little cat hello!"
+  },
   "display_studio": {
     "your_little_desk_companion": "Your desk, at a glance",
     "your_apps_and_your_crab": "Your apps at a glance",

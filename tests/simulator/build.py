@@ -3,14 +3,14 @@
 Compiles the vendored LVGL 8.4, the unmodified firmware UI/asset/language
 sources and sim_main.c into .sim-output/clawpal_sim, a Linux program.
 
-    python tests/simulator/build.py [--plugin <folder>]... [--out <folder>]
+    python tests/simulator/build.py [--plugin <folder>]... [--out <folder>] [--mascot cat|crab]
 
 The plugins in plugins/examples/ are compiled in, each with its scene in scenes/p_<id>.c.
 --plugin adds a plugin from anywhere (a folder with plugin.json, such as the catalog's
 plugins/iss_tracker): its sources are compiled in, and its simulator/scene.c becomes the scene
 p_<id>, which may include the plugin's own headers by name. Without a scene, one is written that
 opens the plugin, taps Trust, waits five seconds and saves the frame p_<id>. --out puts the
-build somewhere other than .sim-output. Then run
+build somewhere other than .sim-output. --mascot crab builds clawpal_sim_crab, with the crab. Then run
 `clawpal_sim <frames> <look> - app p_<id>`; tests/simulator/run.py runs every check.
 """
 import argparse
@@ -26,6 +26,7 @@ REPO = HERE.parent.parent
 _args = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 _args.add_argument("--plugin", action="append", default=[], type=pathlib.Path, help="a plugin folder outside this repository")
 _args.add_argument("--out", type=pathlib.Path)
+_args.add_argument("--mascot", choices=("cat", "crab"), default="cat")
 ARGS = _args.parse_args()
 EXTERNAL = [p.resolve() for p in ARGS.plugin]
 OUT = ARGS.out.resolve() if ARGS.out else REPO / ".sim-output"
@@ -228,6 +229,9 @@ def compile_one(src: pathlib.Path):
         # plugins' main.c apart.
         rel = src.stem + "_" + hashlib.sha256(str(src).encode()).hexdigest()[:10] + src.suffix
     obj = OBJ / (rel.replace(os.sep, "_").replace("/", "_") + ".o")
+    # Only the mascot's pictures and captions differ between mascots; the other objects are shared.
+    crab = ARGS.mascot == "crab" and "CLAWPAL_MASCOT_CRAB" in src.read_text(encoding="utf-8", errors="replace")
+    if crab: obj = obj.with_name("crab_" + obj.name)
     own = plugin_includes(src)
     deps = [src, *FW.rglob("*.h"), *(REPO / "plugins" / "sdk").rglob("*.h"), *FW.rglob("*.inc"), * (REPO / "firmware" / "components" / "board" / "include").glob("*.h"), HERE / "shim" / "sim_force.h", HERE / "shim" / "sdkconfig.h",
             HERE / "sim_plugins.h", HERE / "sim_scene.h", *(h for folder in own for h in folder.glob("*.h"))]
@@ -237,6 +241,7 @@ def compile_one(src: pathlib.Path):
     plugin = {str(path): pid for path, pid in plugin_sources()}.get(str(src))
     extra = [f"-Dclawpal_plugin_main=sim_plugin_main_{plugin}"] if plugin else []
     extra += [f"-I{folder}" for folder in own]
+    extra += ["-DCLAWPAL_MASCOT_CRAB"] if crab else []
     cmd = [sys.executable, "-m", "ziglang", "cc", *FLAGS, *extra, "-c", str(src), "-o", str(obj)]
     result = subprocess.run(cmd, capture_output=True, text=True)
     return obj, (result.stderr if result.returncode else None)
@@ -253,7 +258,7 @@ def main():
     if errors:
         print("\n".join(errors[:5]))
         sys.exit(1)
-    exe = OUT / "clawpal_sim"
+    exe = OUT / ("clawpal_sim_crab" if ARGS.mascot == "crab" else "clawpal_sim")
     # A response file keeps the long object list off the command line.
     rsp = OUT / "link.rsp"
     rsp.write_text("\n".join('"' + str(o).replace("\\", "/") + '"' for o in objs), encoding="utf-8")

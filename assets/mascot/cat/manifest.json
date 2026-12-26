@@ -1,0 +1,78 @@
+{
+  "source": "Drawn by scripts/draw_cat_mascot.py",
+  "layout": {
+    "frameWidth": 48,
+    "frameHeight": 48,
+    "columns": 8,
+    "rows": 6,
+    "frameOrder": "row-major",
+    "framesPerState": 48
+  },
+  "encoding": "LVGL 8 INDEXED_4BIT with exact BGRA palette; identical frame buffers shared",
+  "playback": {
+    "fps": 10,
+    "timing": "One 4.8 second loop per state"
+  },
+  "sourceColorsIncludingTransparency": 16,
+  "uniqueEncodedFrames": 91,
+  "encodedPixelAndPaletteBytes": 110656,
+  "verifiedRoundtripPixels": 1437696,
+  "files": {
+    "cat_carrying_sheet.png": {
+      "sha256": "1abf469b8bf8bc1e55005598cadf88b809e8dfc57f05a2675cb9f3c32bc4c841",
+      "bytes": 4483
+    },
+    "cat_cloudy_sheet.png": {
+      "sha256": "2c20eca2167cca38a620c1988b1ed3c76ebbb807c62c3688297c40a22793c78b",
+      "bytes": 5484
+    },
+    "cat_error_sheet.png": {
+      "sha256": "051c6df70d9ee12b2a0eab784aa1b61bf0cd1578152ef7056e193b27e569e524",
+      "bytes": 3919
+    },
+    "cat_happy_sheet.png": {
+      "sha256": "96f974171908307b0f3c702b019191156a9eaf88a64f87b4cd1360b17e1af8f2",
+      "bytes": 6103
+    },
+    "cat_idle_sheet.png": {
+      "sha256": "2ac417091c52b3dd9d660265e4a6a541cf5febaebf65bb72f55e505be6917a99",
+      "bytes": 4130
+    },
+    "cat_music_sheet.png": {
+      "sha256": "adbcb4b7a1f841751129b61bbd2d49052000a0db60307cbe9dfdcfe9050905fd",
+      "bytes": 4813
+    },
+    "cat_night_sheet.png": {
+      "sha256": "2ab4896c7b5d997ae3f498a68bb4b6d9df66d07a289779b42724096b55ca886c",
+      "bytes": 5131
+    },
+    "cat_rainy_sheet.png": {
+      "sha256": "12f2cf39fd5bf4e3161bb92dba5291bf9a12bbd0b31d4ca3978c2efe6da20800",
+      "bytes": 5387
+    },
+    "cat_sleeping_sheet.png": {
+      "sha256": "4159f5419d3b2aa08975c319e1517dbd95a16772813e050aec68e391a4a5ba30",
+      "bytes": 3374
+    },
+    "cat_sunny_sheet.png": {
+      "sha256": "ea3fb05510335adeae2162940ff7066f5b795d21c590161f93a925713e140c4c",
+      "bytes": 5804
+    },
+    "cat_thinking_sheet.png": {
+      "sha256": "23bcffcea2ae904ccab1993de8156b197f76b87fd3744752c24177f49c09811a",
+      "bytes": 4512
+    },
+    "cat_typing_sheet.png": {
+      "sha256": "668a62609b6b95a4e5a0b4014c4c36068b7efef900d00cb6d4916226b2628a90",
+      "bytes": 5512
+    },
+    "cat_working_sheet.png": {
+      "sha256": "3e40240588d2078f40badc0f2005aa85b4964c03cdeb18a04b7814a1b3003fc4",
+      "bytes": 5320
+    },
+    "palette.json": {
+      "sha256": "b19b618d3665ed308de134449332ad186145e7e9e4935401c145f838a298b23f",
+      "bytes": 341
+    }
+  }
+}

@@ -15,7 +15,11 @@ static const char text_0_1f_mm[] = "%.1f mm";
 static const char text_0_24_hours[] = "24 hours";
 static const char text_0_5_days[] = "5 days";
 static const char text_0_a_countdown_for_anything[] = "A countdown for anything";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_0_a_little_crab_hello[] = "A little crab hello!";
+#else
+static const char text_0_a_little_crab_hello[] = "A little cat hello!";
+#endif
 static const char text_0_a_quieter_view_of_the_time[] = "A quieter view of the time";
 static const char text_0_about_clawpal[] = "About ClawPal";
 static const char text_0_about_close[] = "Close";
@@ -48,13 +52,21 @@ static const char text_0_claude_code_needs_you[] = "Claude Code needs you";
 static const char text_0_claude_no_limits[] = "Enable Live Claude limits in ClawPal settings for account usage. Claude must be signed in to a supported subscription.";
 static const char text_0_claude_short[] = "Claude";
 static const char text_0_claude_update_needed[] = "Claude Code update needed";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_0_claw_claw[] = "claw claw";
+#else
+static const char text_0_claw_claw[] = "meow meow";
+#endif
 static const char text_0_clawpal[] = "ClawPal";
 static const char text_0_clawpal_pc_monitor[] = "ClawPal  /  PC Monitor";
 static const char text_0_clawpal_picks_up_again_when_you_re_back[] = "ClawPal picks up again as soon as you're back.";
 static const char text_0_clawpal_version[] = "ClawPal %s";
 static const char text_0_clear[] = "Clear";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_0_click_clack_crab_business[] = "click clack, crab business";
+#else
+static const char text_0_click_clack_crab_business[] = "click clack, cat business";
+#endif
 static const char text_0_clock[] = "Clock";
 static const char text_0_close[] = "Close";
 static const char text_0_cloudy[] = "Cloudy";
@@ -67,7 +79,11 @@ static const char text_0_connected_to_your_pc[] = "Connected to your PC";
 static const char text_0_connecting[] = "Connecting";
 static const char text_0_connecting_a_few_tiny_dots[] = "connecting a few tiny dots";
 static const char text_0_connection[] = "Connection";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_0_consulting_the_crab_brain[] = "consulting the crab brain…";
+#else
+static const char text_0_consulting_the_crab_brain[] = "consulting the cat brain…";
+#endif
 static const char text_0_could_not_save_settings[] = "Could not save settings";
 static const char text_0_couldn_t_control_spotify_try_again[] = "Couldn't control the player. Try again.";
 static const char text_0_couldn_t_run_that_shortcut[] = "Couldn't run that shortcut";
@@ -75,7 +91,11 @@ static const char text_0_couldn_t_send_try_again[] = "Couldn't send. Try again."
 static const char text_0_cpu[] = "CPU";
 static const char text_0_cpu_0f_gpu_0f_lines[] = "CPU %.0f%%\nGPU %.0f%%";
 static const char text_0_cpu_load_60_seconds[] = "CPU load  /  60 seconds";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_0_crabby_business[] = "Crabby business";
+#else
+static const char text_0_crabby_business[] = "Serious cat business";
+#endif
 static const char text_0_created_by_minimalpulse[] = "Created by MinimalPulse";
 static const char text_0_currently_unavailable_vibing[] = "currently unavailable: vibing";
 static const char text_0_daily_limit[] = "Daily limit";
@@ -84,10 +104,18 @@ static const char text_0_day_month[] = "%d %s";
 static const char text_0_details[] = "Details";
 static const char text_0_display_busy[] = "Display busy";
 static const char text_0_do_not_disturb_the_groove[] = "do not disturb the groove";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_0_doing_tiny_crab_things[] = "doing tiny crab things";
+#else
+static const char text_0_doing_tiny_crab_things[] = "doing tiny cat things";
+#endif
 static const char text_0_don_t_worry_i_ve_got_it[] = "don’t worry, I’ve got it";
 static const char text_0_down[] = "Down";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_0_dreaming_of_warmer_waters[] = "dreaming of warmer waters";
+#else
+static const char text_0_dreaming_of_warmer_waters[] = "dreaming of sunny windowsills";
+#endif
 static const char text_0_drizzle[] = "Drizzle";
 static const char text_0_ends_at_s[] = "Ends at %s";
 static const char text_0_enjoying_a_brief_moment_of_nothing[] = "enjoying a brief moment of nothing";
@@ -113,7 +141,11 @@ static const char text_0_heavy_lifting_in_progress[] = "heavy lifting in progres
 static const char text_0_hey_that_s_me[] = "Hey, that's me!";
 static const char text_0_high_low_units_precipitation_chance[] = "High / low in %s / precipitation chance";
 static const char text_0_high_s_low_s[] = "High %s  ·  Low %s";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_0_hmm_clawsome_question[] = "hmm. clawsome question.";
+#else
+static const char text_0_hmm_clawsome_question[] = "hmm. pawsome question.";
+#endif
 static const char text_0_home[] = "Home";
 static const char text_0_hours[] = "Hours";
 static const char text_0_humidity[] = "Humidity";
@@ -122,7 +154,11 @@ static const char text_0_invalid_display_settings[] = "Invalid display settings"
 static const char text_0_it_is_waiting_for_your_permission_or_answer[] = "It's waiting for your permission or an answer.";
 static const char text_0_joining_wi_fi[] = "Joining Wi-Fi";
 static const char text_0_joining_your_wi_fi[] = "Joining your Wi-Fi";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_0_just_crabbin_around[] = "just crabbin’ around";
+#else
+static const char text_0_just_crabbin_around[] = "just cattin’ around";
+#endif
 static const char text_0_just_five_more_minutes[] = "just five more minutes…";
 static const char text_0_keep_clawpal_running_in_your_pc_s_tray_both[] = "Keep ClawPal running in your PC's tray.\nBoth devices need to be on the same local network.";
 static const char text_0_keep_clawpal_running_in_your_pc_s_tray_limits[] = "Keep ClawPal running in your PC's tray.\nLimits will appear when your PC reconnects.";
@@ -158,7 +194,11 @@ static const char text_0_lyrics_unavailable[] = "Lyrics are unavailable right no
 static const char text_0_lyrics_unsupported[] = "This song's lyrics use letters the display can't show yet";
 static const char text_0_making_the_pixels_behave[] = "making the pixels behave";
 static const char text_0_master[] = "Master";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_0_maximum_crab_vibes[] = "maximum crab vibes";
+#else
+static const char text_0_maximum_crab_vibes[] = "maximum cat vibes";
+#endif
 static const char text_0_memory[] = "Memory";
 static const char text_0_mic[] = "Mic";
 static const char text_0_mic_muted[] = "Mic muted";
@@ -205,7 +245,11 @@ static const char text_0_no_recent_tasks_recorded[] = "No recent tasks recorded"
 static const char text_0_no_reply_from_spotify_try_again[] = "No reply from the player. Try again.";
 static const char text_0_no_reply_from_your_pc[] = "No reply from your PC";
 static const char text_0_no_sound_devices_on_your_pc[] = "No sound devices on your PC";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_0_no_thoughts_only_crab[] = "no thoughts. only crab.";
+#else
+static const char text_0_no_thoughts_only_crab[] = "no thoughts. only cat.";
+#endif
 static const char text_0_no_weather[] = "No weather";
 static const char text_0_not_assigned[] = "Not assigned";
 static const char text_0_not_configured[] = "Not configured";
@@ -328,7 +372,11 @@ static const char text_0_ready_when_your_pc_is[] = "Ready when your PC is.";
 static const char text_0_recent[] = "Recent";
 static const char text_0_recent_task_records_will_appear_when_the_pc_can[] = "Recent task records will appear when the PC can read them.";
 static const char text_0_recently_working[] = "Recently working";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_0_recharging_the_claws[] = "recharging the claws";
+#else
+static const char text_0_recharging_the_claws[] = "recharging the purr";
+#endif
 static const char text_0_recorded_activity[] = "Recorded activity";
 static const char text_0_reset[] = "Reset";
 static const char text_0_reset_time_unavailable[] = "Reset time unavailable";
@@ -352,7 +400,11 @@ static const char text_0_seconds[] = "Seconds";
 static const char text_0_sending_to_spotify[] = "Sending to the player...";
 static const char text_0_sensor_unavailable[] = "Sensor unavailable";
 static const char text_0_set_a_duration[] = "Set a duration";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_0_shhh_crab_is_eeping[] = "shhh… crab is eeping";
+#else
+static const char text_0_shhh_crab_is_eeping[] = "shhh… kitty is eeping";
+#endif
 static const char text_0_shortcuts[] = "Shortcuts";
 static const char text_0_shortcuts_changed_try_again[] = "Shortcuts changed. Try again.";
 static const char text_0_show_on_pc[] = "Show on PC";
@@ -380,7 +432,11 @@ static const char text_0_temperature[] = "temperature";
 static const char text_0_the_pc_could_not_read_local_task_records_buddy[] = "The PC could not read local task records.\nBuddy will try again automatically.";
 static const char text_0_the_pc_could_not_refresh_your_account_limits_buddy[] = "The PC could not refresh your account limits.\nBuddy will try again automatically.";
 static const char text_0_there_s_an_idea_in_here_somewhere[] = "there’s an idea in here somewhere…";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_0_thinking_very_crabfully[] = "thinking very crabfully";
+#else
+static const char text_0_thinking_very_crabfully[] = "thinking purrfectly hard";
+#endif
 static const char text_0_this_control_isn_t_available_for_this_track[] = "This control isn't available for this track.";
 static const char text_0_this_local_snapshot_contains_no_recent_task_entries[] = "This local snapshot contains no recent task entries.";
 static const char text_0_this_one_has_a_good_beat[] = "this one has a good beat";
@@ -396,7 +452,11 @@ static const char text_0_u_h_u_min[] = "%u h  %u min";
 static const char text_0_u_of_u_pages[] = "%u / %u";
 static const char text_0_u_u_of_u_hours[] = "%u-%u of %u hours";
 static const char text_0_unavailable[] = "Unavailable";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_0_unavailable_for_crab_reasons[] = "unavailable for crab reasons";
+#else
+static const char text_0_unavailable_for_crab_reasons[] = "unavailable for cat reasons";
+#endif
 static const char text_0_unknown[] = "Unknown";
 static const char text_0_untitled_task[] = "Untitled task";
 static const char text_0_untitled_track[] = "Untitled";
@@ -474,12 +534,20 @@ static const char text_0_wifi_status_not_set_up[] = "Not set up";
 static const char text_0_wifi_wrong_password[] = "Wrong password. Try again.";
 static const char text_0_will_retry_over_wi_fi[] = "Will retry over Wi-Fi";
 static const char text_0_wind[] = "Wind";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_0_working_my_little_claws_off[] = "working my little claws off";
+#else
+static const char text_0_working_my_little_claws_off[] = "working my little paws off";
+#endif
 static const char text_0_you_made_my_day[] = "You made my day!";
 static const char text_0_your_account_did_not_report_a_usage_window_buddy[] = "Your account did not report a usage window.\nBuddy will show limits when they are available.";
 static const char text_0_your_account_limits[] = "Your account limits";
 static const char text_0_your_account_limits_are_not_available_yet_buddy_will[] = "Your account limits are not available yet.\nBuddy will try again automatically.";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_0_your_apps_and_your_crab[] = "Your apps and your crab";
+#else
+static const char text_0_your_apps_and_your_crab[] = "Your apps and your cat";
+#endif
 static const char text_0_your_buddy_at_a_glance[] = "Your Buddy, at a glance";
 static const char text_0_your_little_desk_companion[] = "Your little desk companion";
 static const char text_0_your_music_will_appear_here_automatically[] = "What's playing will appear here automatically.";
@@ -501,7 +569,11 @@ static const char text_1_1f_mm[] = "%.1f mm";
 static const char text_1_24_hours[] = "24 godz.";
 static const char text_1_5_days[] = "5 dni";
 static const char text_1_a_countdown_for_anything[] = "Odliczanie do wszystkiego";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_1_a_little_crab_hello[] = "Krabie cześć!";
+#else
+static const char text_1_a_little_crab_hello[] = "Kocie cześć!";
+#endif
 static const char text_1_a_quieter_view_of_the_time[] = "Spokojny widok czasu";
 static const char text_1_about_clawpal[] = "O ClawPal";
 static const char text_1_about_close[] = "Zamknij";
@@ -534,13 +606,21 @@ static const char text_1_claude_code_needs_you[] = "Claude Code czeka na Ciebie"
 static const char text_1_claude_no_limits[] = "Włącz Aktualne limity Claude w ustawieniach ClawPal. Claude musi być zalogowany na koncie z obsługiwaną subskrypcją.";
 static const char text_1_claude_short[] = "Claude";
 static const char text_1_claude_update_needed[] = "Zaktualizuj Claude Code";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_1_claw_claw[] = "szczyp szczyp";
+#else
+static const char text_1_claw_claw[] = "miau miau";
+#endif
 static const char text_1_clawpal[] = "ClawPal";
 static const char text_1_clawpal_pc_monitor[] = "ClawPal  /  Monitor PC";
 static const char text_1_clawpal_picks_up_again_when_you_re_back[] = "ClawPal wznowi pracę, gdy tylko wrócisz.";
 static const char text_1_clawpal_version[] = "ClawPal %s";
 static const char text_1_clear[] = "Bezchmurnie";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_1_click_clack_crab_business[] = "klik klak, krabie sprawy";
+#else
+static const char text_1_click_clack_crab_business[] = "klik klak, kocie sprawy";
+#endif
 static const char text_1_clock[] = "Zegar";
 static const char text_1_close[] = "Zamknij";
 static const char text_1_cloudy[] = "Pochmurno";
@@ -553,7 +633,11 @@ static const char text_1_connected_to_your_pc[] = "Połączono z Twoim PC";
 static const char text_1_connecting[] = "Łączę";
 static const char text_1_connecting_a_few_tiny_dots[] = "łączę małe kropeczki";
 static const char text_1_connection[] = "Połączenie";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_1_consulting_the_crab_brain[] = "pytam krabiego mózgu…";
+#else
+static const char text_1_consulting_the_crab_brain[] = "pytam kociego mózgu…";
+#endif
 static const char text_1_could_not_save_settings[] = "Nie zapisano ustawień";
 static const char text_1_couldn_t_control_spotify_try_again[] = "Nie udało się sterować odtwarzaczem. Spróbuj ponownie.";
 static const char text_1_couldn_t_run_that_shortcut[] = "Nie udało się uruchomić skrótu";
@@ -561,7 +645,11 @@ static const char text_1_couldn_t_send_try_again[] = "Nie wysłano. Spróbuj pon
 static const char text_1_cpu[] = "CPU";
 static const char text_1_cpu_0f_gpu_0f_lines[] = "CPU %.0f%%\nGPU %.0f%%";
 static const char text_1_cpu_load_60_seconds[] = "Obciążenie CPU  /  60 sekund";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_1_crabby_business[] = "krabie interesy";
+#else
+static const char text_1_crabby_business[] = "poważne kocie interesy";
+#endif
 static const char text_1_created_by_minimalpulse[] = "Stworzone przez MinimalPulse";
 static const char text_1_currently_unavailable_vibing[] = "chwilowo zajęty bujaniem";
 static const char text_1_daily_limit[] = "Limit dzienny";
@@ -570,10 +658,18 @@ static const char text_1_day_month[] = "%d %s";
 static const char text_1_details[] = "Szczegóły";
 static const char text_1_display_busy[] = "Ekran zajęty";
 static const char text_1_do_not_disturb_the_groove[] = "nie przeszkadzać w bujaniu";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_1_doing_tiny_crab_things[] = "robię małe krabie rzeczy";
+#else
+static const char text_1_doing_tiny_crab_things[] = "robię małe kocie rzeczy";
+#endif
 static const char text_1_don_t_worry_i_ve_got_it[] = "spokojnie, mam to";
 static const char text_1_down[] = "Pobieranie";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_1_dreaming_of_warmer_waters[] = "śnię o cieplejszej wodzie";
+#else
+static const char text_1_dreaming_of_warmer_waters[] = "śnię o ciepłym parapecie";
+#endif
 static const char text_1_drizzle[] = "Mżawka";
 static const char text_1_ends_at_s[] = "Koniec o %s";
 static const char text_1_enjoying_a_brief_moment_of_nothing[] = "chwila słodkiego nic";
@@ -599,7 +695,11 @@ static const char text_1_heavy_lifting_in_progress[] = "ciężka praca w toku";
 static const char text_1_hey_that_s_me[] = "Hej, to ja!";
 static const char text_1_high_low_units_precipitation_chance[] = "Maks. / min. w %s / szansa opadów";
 static const char text_1_high_s_low_s[] = "Maks. %s  ·  Min. %s";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_1_hmm_clawsome_question[] = "hmm, szczypiące pytanie";
+#else
+static const char text_1_hmm_clawsome_question[] = "hmm, drapiące pytanie";
+#endif
 static const char text_1_home[] = "Dom";
 static const char text_1_hours[] = "Godziny";
 static const char text_1_humidity[] = "Wilgotność";
@@ -608,7 +708,11 @@ static const char text_1_invalid_display_settings[] = "Nieprawidłowe ustawienia
 static const char text_1_it_is_waiting_for_your_permission_or_answer[] = "Czeka na Twoją zgodę lub odpowiedź.";
 static const char text_1_joining_wi_fi[] = "Łączę z Wi-Fi";
 static const char text_1_joining_your_wi_fi[] = "Łączę z Twoim Wi-Fi";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_1_just_crabbin_around[] = "tak sobie krabuję";
+#else
+static const char text_1_just_crabbin_around[] = "tak sobie mruczę";
+#endif
 static const char text_1_just_five_more_minutes[] = "jeszcze pięć minut…";
 static const char text_1_keep_clawpal_running_in_your_pc_s_tray_both[] = "Pozostaw ClawPal w zasobniku PC.\nOba urządzenia muszą być w tej samej sieci.";
 static const char text_1_keep_clawpal_running_in_your_pc_s_tray_limits[] = "Pozostaw ClawPal w zasobniku PC.\nLimity wrócą po ponownym połączeniu.";
@@ -644,7 +748,11 @@ static const char text_1_lyrics_unavailable[] = "Tekst jest teraz niedostępny";
 static const char text_1_lyrics_unsupported[] = "Tekst tej piosenki ma litery, których ekran jeszcze nie pokazuje";
 static const char text_1_making_the_pixels_behave[] = "uczę piksele porządku";
 static const char text_1_master[] = "Główna";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_1_maximum_crab_vibes[] = "maksymalny krabi klimat";
+#else
+static const char text_1_maximum_crab_vibes[] = "maksymalny koci klimat";
+#endif
 static const char text_1_memory[] = "Pamięć";
 static const char text_1_mic[] = "Mikrofon";
 static const char text_1_mic_muted[] = "Mikrofon wyciszony";
@@ -691,7 +799,11 @@ static const char text_1_no_recent_tasks_recorded[] = "Brak ostatnich zadań";
 static const char text_1_no_reply_from_spotify_try_again[] = "Brak odpowiedzi odtwarzacza. Spróbuj ponownie.";
 static const char text_1_no_reply_from_your_pc[] = "Brak odpowiedzi z PC";
 static const char text_1_no_sound_devices_on_your_pc[] = "Brak urządzeń dźwiękowych na komputerze";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_1_no_thoughts_only_crab[] = "zero myśli. tylko krab.";
+#else
+static const char text_1_no_thoughts_only_crab[] = "zero myśli. tylko kot.";
+#endif
 static const char text_1_no_weather[] = "Brak pogody";
 static const char text_1_not_assigned[] = "Nie przydzielono";
 static const char text_1_not_configured[] = "Nie skonfigurowano";
@@ -814,7 +926,11 @@ static const char text_1_ready_when_your_pc_is[] = "Gotowy razem z Twoim PC.";
 static const char text_1_recent[] = "Niedawne";
 static const char text_1_recent_task_records_will_appear_when_the_pc_can[] = "Ostatnie zadania pojawią się, gdy PC je odczyta.";
 static const char text_1_recently_working[] = "Ostatnio aktywne";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_1_recharging_the_claws[] = "ładuję szczypce";
+#else
+static const char text_1_recharging_the_claws[] = "ładuję mruczenie";
+#endif
 static const char text_1_recorded_activity[] = "Zapisana aktywność";
 static const char text_1_reset[] = "Wyzeruj";
 static const char text_1_reset_time_unavailable[] = "Czas odnowienia nieznany";
@@ -838,7 +954,11 @@ static const char text_1_seconds[] = "Sekundy";
 static const char text_1_sending_to_spotify[] = "Wysyłam do odtwarzacza...";
 static const char text_1_sensor_unavailable[] = "Czujnik niedostępny";
 static const char text_1_set_a_duration[] = "Ustaw czas";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_1_shhh_crab_is_eeping[] = "ciii… krabik śpi";
+#else
+static const char text_1_shhh_crab_is_eeping[] = "ciii… kotek śpi";
+#endif
 static const char text_1_shortcuts[] = "Skróty";
 static const char text_1_shortcuts_changed_try_again[] = "Skróty się zmieniły. Spróbuj ponownie.";
 static const char text_1_show_on_pc[] = "Pokaż na PC";
@@ -866,7 +986,11 @@ static const char text_1_temperature[] = "temperatura";
 static const char text_1_the_pc_could_not_read_local_task_records_buddy[] = "PC nie odczytał zapisów zadań.\nBuddy spróbuje ponownie automatycznie.";
 static const char text_1_the_pc_could_not_refresh_your_account_limits_buddy[] = "PC nie odświeżył limitów konta.\nBuddy spróbuje ponownie automatycznie.";
 static const char text_1_there_s_an_idea_in_here_somewhere[] = "gdzieś tu jest pomysł…";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_1_thinking_very_crabfully[] = "bardzo krabio rozmyślam";
+#else
+static const char text_1_thinking_very_crabfully[] = "bardzo kocio rozmyślam";
+#endif
 static const char text_1_this_control_isn_t_available_for_this_track[] = "Ten utwór nie obsługuje tej funkcji.";
 static const char text_1_this_local_snapshot_contains_no_recent_task_entries[] = "Lokalny zapis nie zawiera ostatnich zadań.";
 static const char text_1_this_one_has_a_good_beat[] = "ten kawałek ma rytm";
@@ -882,7 +1006,11 @@ static const char text_1_u_h_u_min[] = "%u godz.  %u min";
 static const char text_1_u_of_u_pages[] = "%u / %u";
 static const char text_1_u_u_of_u_hours[] = "Godziny %u-%u z %u";
 static const char text_1_unavailable[] = "Niedostępne";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_1_unavailable_for_crab_reasons[] = "nieczynne z krabich powodów";
+#else
+static const char text_1_unavailable_for_crab_reasons[] = "nieczynne z kocich powodów";
+#endif
 static const char text_1_unknown[] = "Nieznane";
 static const char text_1_untitled_task[] = "Zadanie bez tytułu";
 static const char text_1_untitled_track[] = "Bez tytułu";
@@ -960,12 +1088,20 @@ static const char text_1_wifi_status_not_set_up[] = "Nie skonfigurowano";
 static const char text_1_wifi_wrong_password[] = "Nieprawidłowe hasło. Spróbuj ponownie.";
 static const char text_1_will_retry_over_wi_fi[] = "Ponowię przez Wi-Fi";
 static const char text_1_wind[] = "Wiatr";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_1_working_my_little_claws_off[] = "pracuję szczypcami ile sił";
+#else
+static const char text_1_working_my_little_claws_off[] = "pracuję łapkami ile sił";
+#endif
 static const char text_1_you_made_my_day[] = "Ale miło Cię widzieć!";
 static const char text_1_your_account_did_not_report_a_usage_window_buddy[] = "Konto nie zgłosiło okresu rozliczenia.\nBuddy pokaże limity, gdy będą dostępne.";
 static const char text_1_your_account_limits[] = "Limity Twojego konta";
 static const char text_1_your_account_limits_are_not_available_yet_buddy_will[] = "Limity konta nie są jeszcze dostępne.\nBuddy spróbuje ponownie automatycznie.";
+#ifdef CLAWPAL_MASCOT_CRAB
 static const char text_1_your_apps_and_your_crab[] = "Twoje apki i Twój krab";
+#else
+static const char text_1_your_apps_and_your_crab[] = "Twoje apki i Twój kot";
+#endif
 static const char text_1_your_buddy_at_a_glance[] = "Twój Buddy w skrócie";
 static const char text_1_your_little_desk_companion[] = "Twój mały towarzysz na biurku";
 static const char text_1_your_music_will_appear_here_automatically[] = "To, co gra, pojawi się tu automatycznie.";

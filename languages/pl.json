@@ -4,6 +4,25 @@
     "name": "Polski",
     "direction": "ltr"
   },
+  "display_cat": {
+    "your_apps_and_your_crab": "Twoje apki i Twój kot",
+    "click_clack_crab_business": "klik klak, kocie sprawy",
+    "claw_claw": "miau miau",
+    "crabby_business": "poważne kocie interesy",
+    "just_crabbin_around": "tak sobie mruczę",
+    "no_thoughts_only_crab": "zero myśli. tylko kot.",
+    "recharging_the_claws": "ładuję mruczenie",
+    "shhh_crab_is_eeping": "ciii… kotek śpi",
+    "dreaming_of_warmer_waters": "śnię o ciepłym parapecie",
+    "unavailable_for_crab_reasons": "nieczynne z kocich powodów",
+    "maximum_crab_vibes": "maksymalny koci klimat",
+    "consulting_the_crab_brain": "pytam kociego mózgu…",
+    "hmm_clawsome_question": "hmm, drapiące pytanie",
+    "thinking_very_crabfully": "bardzo kocio rozmyślam",
+    "doing_tiny_crab_things": "robię małe kocie rzeczy",
+    "working_my_little_claws_off": "pracuję łapkami ile sił",
+    "a_little_crab_hello": "Kocie cześć!"
+  },
   "display_studio": {
     "your_little_desk_companion": "Twoje biurko w skrócie",
     "your_apps_and_your_crab": "Twoje apki w skrócie",

@@ -23,4 +23,5 @@ typedef enum {
     BUDDY_MASCOT_STATE_COUNT
 } buddy_mascot_state_t;
 
+/* The cat, or the crab in firmware built with CLAWPAL_MASCOT_CRAB (scripts/build-firmware.py --mascot crab). */
 extern const lv_img_dsc_t buddy_mascot_frames[BUDDY_MASCOT_STATE_COUNT][BUDDY_MASCOT_FRAME_COUNT];
