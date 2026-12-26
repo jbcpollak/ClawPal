@@ -23,5 +23,5 @@ typedef enum {
     BUDDY_MASCOT_STATE_COUNT
 } buddy_mascot_state_t;
 
-/* The cat, or the grey cat or crab in firmware built with scripts/build-firmware.py --mascot grey or crab. */
+/* The cat, or the grey cat or crab in firmware built with scripts/build-firmware.py --mascot greycat or crab. */
 extern const lv_img_dsc_t buddy_mascot_frames[BUDDY_MASCOT_STATE_COUNT][BUDDY_MASCOT_FRAME_COUNT];

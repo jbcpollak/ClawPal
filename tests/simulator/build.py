@@ -3,14 +3,14 @@
 Compiles the vendored LVGL 8.4, the unmodified firmware UI/asset/language
 sources and sim_main.c into .sim-output/clawpal_sim, a program for this Linux PC or Mac.
 
-    python tests/simulator/build.py [--plugin <folder>]... [--out <folder>] [--mascot cat|grey|crab]
+    python tests/simulator/build.py [--plugin <folder>]... [--out <folder>] [--mascot cat|greycat|crab]
 
 The plugins in plugins/examples/ are compiled in, each with its scene in scenes/p_<id>.c.
 --plugin adds a plugin from anywhere (a folder with plugin.json, such as the catalog's
 plugins/iss_tracker): its sources are compiled in, and its simulator/scene.c becomes the scene
 p_<id>, which may include the plugin's own headers by name. Without a scene, one is written that
 opens the plugin, taps Trust, waits five seconds and saves the frame p_<id>. --out puts the
-build somewhere other than .sim-output. --mascot crab builds clawpal_sim_crab, with the crab, and grey clawpal_sim_grey. Then run
+build somewhere other than .sim-output. --mascot crab builds clawpal_sim_crab, with the crab, and greycat clawpal_sim_greycat. Then run
 `clawpal_sim <frames> <look> - app p_<id>`; tests/simulator/run.py runs every check.
 """
 import argparse
@@ -27,7 +27,7 @@ REPO = HERE.parent.parent
 _args = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 _args.add_argument("--plugin", action="append", default=[], type=pathlib.Path, help="a plugin folder outside this repository")
 _args.add_argument("--out", type=pathlib.Path)
-_args.add_argument("--mascot", choices=("cat", "grey", "crab"), default="cat")
+_args.add_argument("--mascot", choices=("cat", "greycat", "crab"), default="cat")
 ARGS = _args.parse_args()
 EXTERNAL = [p.resolve() for p in ARGS.plugin]
 OUT = ARGS.out.resolve() if ARGS.out else REPO / ".sim-output"

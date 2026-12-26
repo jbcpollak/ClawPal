@@ -2,7 +2,7 @@
 
     python tests/simulator/run.py
 
-Frames go to .sim-output/frames/<look>[-printer|-pins|-noframe|-mascot-grey|-mascot-crab] and .sim-output/frames-lyrics/<look>;
+Frames go to .sim-output/frames/<look>[-printer|-pins|-noframe|-mascot-greycat|-mascot-crab] and .sim-output/frames-lyrics/<look>;
 the review page is .sim-output/contact-sheet.html.
 """
 import pathlib
@@ -38,7 +38,7 @@ def main():
     # The cased looks again with their case left off.
     for look in CASED:
         run(f"{look} without its case", OUT / "frames" / f"{look}-noframe", look, "champagne", "noframe")
-    for mascot in ("grey", "crab"):
+    for mascot in ("greycat", "crab"):
         if subprocess.run([sys.executable, str(HERE / "build.py"), "--mascot", mascot]).returncode:
             sys.exit(f"Simulator build failed with the {mascot} mascot")
         for look in MASCOT:

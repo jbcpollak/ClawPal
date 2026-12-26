@@ -2,7 +2,7 @@
 
     python scripts/build-firmware.py                          build into firmware/build
     python scripts/build-firmware.py --flash /dev/ttyACM0     and flash it (stop the host first)
-    python scripts/build-firmware.py --mascot grey            with the grey cat instead of the orange one
+    python scripts/build-firmware.py --mascot greycat         with the grey cat instead of the orange one
     python scripts/build-firmware.py --mascot crab            with the crab
 
 On a Mac without ESP-IDF this builds in the project's container and flashes from the Mac (scripts/mac_idf.py).
@@ -24,7 +24,7 @@ root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
 parser.add_argument('--flash', metavar='PORT', nargs='?', const='auto',
                     help='flash the build over USB, e.g. /dev/ttyACM0; found by itself when left out')
-parser.add_argument('--mascot', choices=('cat', 'grey', 'crab'), default='cat', help='the mascot to build in (default: cat)')
+parser.add_argument('--mascot', choices=('cat', 'greycat', 'crab'), default='cat', help='the mascot to build in (default: cat)')
 args = parser.parse_args()
 if mac_idf.needed():
     if code := mac_idf.run(Path(__file__).resolve(), '--mascot', args.mascot):

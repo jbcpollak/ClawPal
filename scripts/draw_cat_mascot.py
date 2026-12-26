@@ -3,7 +3,7 @@
 
 Python standard library only. Each mood is a function of the frame number that stacks
 hand-placed pixel parts; every part gets a one-pixel ink outline. Writes
-assets/mascot/<cat|grey>/<cat|grey>_<state>_sheet.png and palette.json; run generate_mascot.py afterwards.
+assets/mascot/<cat|greycat>/<cat|greycat>_<state>_sheet.png and palette.json; run generate_mascot.py afterwards.
 --check compares the pixels without writing.
 """
 
@@ -68,43 +68,43 @@ LOAF = ("....FFFFFFFFFFF",
         "FFFFFFFFFFFFFFF",
         ".FFFFFFFFFFFFFF")
 # The grey tabby's markings: an M on the brow, barred cheeks, flanks and back.
-GREY_SKULL = ("..FFFFFSFFFFF",
-              ".FFFFFFSSFFFF",
-              "FFFFFFFSFSFFS",
-              "FFFFFFFSFFSSS",
-              "FFFFFFFFFFFFF",
-              "SSSFFFFFFFFFF",
-              "FFFFFFFFFFFFF",
-              "SSSFFFFFFFCCC",
-              "FFFFFFFFFCCCC",
-              "SSFFFFFFCCCCC",
-              ".FFFFFFFCCCCC",
-              "..FFFFFFFCCCC",
-              "....FFFFFFCCC")
-GREY_BODY = ("..FFFCCC",
-             ".SSSFCCC",
-             ".FFFFCCC",
-             "SSSFFCCC",
-             "FFFFFFCC",
-             "SSSFFFFF",
-             "FFFIFFFF",
-             "SSFIFFFI",
-             "FFFICCCI",
-             ".FFICCCI")
-GREY_LOAF = ("....FFFSFFFSFFF",
-             "..FFFFFSFFFSFFF",
-             ".SFFFFFSFFFSFFF",
-             ".SFFSFFSFFFSFFF",
-             "FFFFSFFFFFFFFFF",
-             "SSFFSFFFFFFFFFF",
-             "SFFFFFFFFFFFFFF",
-             "FFFFFFFFFFFFFFF",
-             ".FFFFFFFFFFFFFF")
+GREYCAT_SKULL = ("..FFFFFSFFFFF",
+                 ".FFFFFFSSFFFF",
+                 "FFFFFFFSFSFFS",
+                 "FFFFFFFSFFSSS",
+                 "FFFFFFFFFFFFF",
+                 "SSSFFFFFFFFFF",
+                 "FFFFFFFFFFFFF",
+                 "SSSFFFFFFFCCC",
+                 "FFFFFFFFFCCCC",
+                 "SSFFFFFFCCCCC",
+                 ".FFFFFFFCCCCC",
+                 "..FFFFFFFCCCC",
+                 "....FFFFFFCCC")
+GREYCAT_BODY = ("..FFFCCC",
+                ".SSSFCCC",
+                ".FFFFCCC",
+                "SSSFFCCC",
+                "FFFFFFCC",
+                "SSSFFFFF",
+                "FFFIFFFF",
+                "SSFIFFFI",
+                "FFFICCCI",
+                ".FFICCCI")
+GREYCAT_LOAF = ("....FFFSFFFSFFF",
+                "..FFFFFSFFFSFFF",
+                ".SFFFFFSFFFSFFF",
+                ".SFFSFFSFFFSFFF",
+                "FFFFSFFFFFFFFFF",
+                "SSFFSFFFFFFFFFF",
+                "SFFFFFFFFFFFFFF",
+                "FFFFFFFFFFFFFFF",
+                ".FFFFFFFFFFFFFF")
 # What each cat changes from the orange one: colours, then head, body and lying body.
 COATS = {
     "cat": ({}, SKULL, BODY, LOAF),
-    "grey": ({"ink": "#262932", "fur": "#8F96A1", "stripe": "#4C525E", "cream": "#F2F1EC", "pink": "#F59AA5"},
-             GREY_SKULL, GREY_BODY, GREY_LOAF),
+    "greycat": ({"ink": "#262932", "fur": "#8F96A1", "stripe": "#4C525E", "cream": "#F2F1EC", "pink": "#F59AA5"},
+             GREYCAT_SKULL, GREYCAT_BODY, GREYCAT_LOAF),
 }
 ORANGE = dict(PALETTE)
 HEAD_Y = 14

@@ -18,55 +18,55 @@
   "encodedPixelAndPaletteBytes": 110656,
   "verifiedRoundtripPixels": 1437696,
   "files": {
-    "grey_carrying_sheet.png": {
+    "greycat_carrying_sheet.png": {
       "sha256": "22664ed3726c5e2c4f1a1d478f5b6a5b316e44ed30f78d05293a3d470e6aea39",
       "bytes": 4602
     },
-    "grey_cloudy_sheet.png": {
+    "greycat_cloudy_sheet.png": {
       "sha256": "a1eabac29d186312d22c8ab8849f407534143f353ad81bad71b5fe22510f9c41",
       "bytes": 5562
     },
-    "grey_error_sheet.png": {
+    "greycat_error_sheet.png": {
       "sha256": "98d228f5962396056c455a286ffba95888bf2c95125110b5e7e4cd2050aa0972",
       "bytes": 4080
     },
-    "grey_happy_sheet.png": {
+    "greycat_happy_sheet.png": {
       "sha256": "f561a3678e28a9720e44a3c1cf10b1049249661a31c272732f416576a52d79eb",
       "bytes": 6266
     },
-    "grey_idle_sheet.png": {
+    "greycat_idle_sheet.png": {
       "sha256": "00fff47bb9023ed20ba008cd6e906c305f548b75579404f465b694c642df5153",
       "bytes": 4315
     },
-    "grey_music_sheet.png": {
+    "greycat_music_sheet.png": {
       "sha256": "2befaffd584beb906a8a2d91d03456bc2ba67a63ad1058c63109eee6b66a77b1",
       "bytes": 5108
     },
-    "grey_night_sheet.png": {
+    "greycat_night_sheet.png": {
       "sha256": "ff08a66b5710a39903c7dcc108a6cec25389530abcf802fc8b1d7c0bd92334e9",
       "bytes": 5279
     },
-    "grey_rainy_sheet.png": {
+    "greycat_rainy_sheet.png": {
       "sha256": "97f19d6d49f1f0d06dda165a122b28123c9766b18db26de651bf0d75c1108098",
       "bytes": 5484
     },
-    "grey_sleeping_sheet.png": {
+    "greycat_sleeping_sheet.png": {
       "sha256": "da7d2856fd27c72ff734786d1bc0a6cc97fbb359b1d7d6ca15e9fd1f3c85d4b3",
       "bytes": 3548
     },
-    "grey_sunny_sheet.png": {
+    "greycat_sunny_sheet.png": {
       "sha256": "ae4df37cbe954503533ebefe1f26d7e757723c4bf9b64ae1d4da7a5b2bca885c",
       "bytes": 5943
     },
-    "grey_thinking_sheet.png": {
+    "greycat_thinking_sheet.png": {
       "sha256": "5c462c8b6fa5a24b2dabeaaab57ac2bc6580021a333ca77e4e3b1c830439e992",
       "bytes": 4668
     },
-    "grey_typing_sheet.png": {
+    "greycat_typing_sheet.png": {
       "sha256": "349d6d363720ca298a3d91db29f00a92cb5764673d9a696610d801ffcf3432c8",
       "bytes": 5693
     },
-    "grey_working_sheet.png": {
+    "greycat_working_sheet.png": {
       "sha256": "f92b441ee46bf315bd3185e31cda7fa3ae0ecd78da080fede087e792c7494965",
       "bytes": 5505
     },
