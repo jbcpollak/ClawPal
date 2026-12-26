@@ -145,3 +145,10 @@ cd linux && .venv/bin/python -m unittest discover -s tests
 ```
 
 The frame and signature vectors match `tests/firmware_host`, so both ends are checked against the same bytes.
+
+## On a Mac
+
+`scripts/start.sh` also runs on a Mac and finds the display by its USB ID. PC Monitor shows the CPU, memory and
+network but no temperatures or GPU; Claude Code, printers, the clock and the weather's place work as on Linux, except
+that a Claude Code session is dropped once its status line goes quiet, because a Mac has no `/proc` to check it in.
+There is no media (it needs MPRIS over D-Bus), and `service install` needs systemd, so start it by hand.

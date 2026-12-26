@@ -4,6 +4,7 @@
 #define BUDDY_LANGUAGE_LVGL
 #include "buddy_language.h"
 #include "buddy_home.h"
+#include "buddy_home_side.h"
 #include "board.h"
 #include "buddy_app_icons.h"
 #include "buddy_app.h"
@@ -120,6 +121,28 @@ static void choose_activity(void)
     home.activity_tick = lv_tick_get();
     if (!home.reacting) show_activity_caption();
 }
+/* Six times the size of the drawing, on the wide screen. */
+bool buddy_home_mascot_image(lv_img_dsc_t *frame, uint8_t **pixels)
+{
+    *pixels = heap_caps_malloc(CRAB_BYTES, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    *frame = (lv_img_dsc_t){.header = {.cf = LV_IMG_CF_INDEXED_4BIT, .w = CRAB_SIZE, .h = CRAB_SIZE}, .data_size = CRAB_BYTES, .data = *pixels};
+    return *pixels != NULL;
+}
+void buddy_home_mascot_draw(lv_obj_t *image, lv_img_dsc_t *scaled, uint8_t *pixels, const lv_img_dsc_t *source)
+{
+    if (!pixels) { lv_img_set_src(image, source); return; }
+    memcpy(pixels, source->data, 64);
+    for (unsigned y = 0; y < 48; ++y) {
+        uint8_t *row = pixels + 64 + y * CRAB_SCALE * (CRAB_SIZE / 2);
+        for (unsigned x = 0; x < 48; ++x) {
+            unsigned pair = source->data[64 + y * 24 + x / 2];
+            unsigned pixel = x % 2 ? pair & 15 : pair >> 4;
+            for (unsigned s = 0; s < CRAB_SCALE / 2; ++s) row[x * (CRAB_SCALE / 2) + s] = (pixel << 4) | pixel;
+        }
+        for (unsigned s = 1; s < CRAB_SCALE; ++s) memcpy(row + s * (CRAB_SIZE / 2), row, CRAB_SIZE / 2);
+    }
+    lv_img_cache_invalidate_src(scaled); lv_img_set_src(image, scaled); lv_obj_invalidate(image);
+}
 static void move_crab(void *object, int32_t y) { lv_obj_set_y(object, (lv_coord_t)y); }
 static void pet_crab(lv_event_t *event)
 {
@@ -195,7 +218,9 @@ static void create_week(int x, int y, int width)
 
 static void open_app(lv_event_t *event)
 {
-    buddy_ui_select_app((buddy_app_t)(uintptr_t)lv_event_get_user_data(event));
+    unsigned app = (unsigned)(uintptr_t)lv_event_get_user_data(event);
+    const buddy_app_def_t *def = buddy_apps_find(app);
+    if (!def || !buddy_home_side_pick(def->key)) buddy_ui_select_app((buddy_app_t)app);
 }
 
 lv_obj_t *buddy_home_create(lv_obj_t *screen)
@@ -210,8 +235,7 @@ lv_obj_t *buddy_home_create(lv_obj_t *screen)
     lv_obj_set_style_text_align(home.date, LV_TEXT_ALIGN_CENTER, 0);
     lv_obj_t *pet = NULL;
     if (crab) {
-        home.pixels = heap_caps_malloc(CRAB_BYTES, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
-        home.frame = (lv_img_dsc_t){.header = {.cf = LV_IMG_CF_INDEXED_4BIT, .w = CRAB_SIZE, .h = CRAB_SIZE}, .data_size = CRAB_BYTES, .data = home.pixels};
+        buddy_home_mascot_image(&home.frame, &home.pixels);
         home.crab = lv_img_create(home.page); lv_obj_set_pos(home.crab, 78, 117); lv_img_set_antialias(home.crab, false);
         lv_obj_clear_flag(home.crab, LV_OBJ_FLAG_CLICKABLE);
         /* The generous pet target covers the visible crab, including transparent pixels. */
@@ -313,6 +337,7 @@ lv_obj_t *buddy_home_create(lv_obj_t *screen)
     }
     if (!crab) lv_obj_add_flag(home.greeting, LV_OBJ_FLAG_HIDDEN);
     buddy_theme_numerals(home.time);
+    if (BOARD_DISPLAY_WIDTH >= 800) buddy_home_side_create(home.page);
     buddy_settings_t settings = buddy_settings_get(); buddy_home_apply_settings(&settings);
     buddy_home_tick();
     return home.page;
@@ -356,6 +381,7 @@ void buddy_home_refresh(void)
         if (def && def->title) set_text(home.titles[app], def->title(false));
     }
     for (unsigned i = 0; i < home.live_count; ++i) lv_obj_invalidate(home.live_icons[i]);
+    buddy_home_side_refresh();
     if (!home.week) return;
     /* The week strip names the day, so the date above it keeps only the day and month. */
     struct tm local;
@@ -388,6 +414,20 @@ void buddy_home_apply_settings(const buddy_settings_t *settings)
 {
     if (!home.page) return;
     for (unsigned app = 0; app < BUDDY_APPS_MAX; ++app) if (home.rows[app]) lv_obj_add_flag(home.rows[app], LV_OBJ_FLAG_HIDDEN);
+    /* With Cats among the shortcuts, the left side turns between the clock, the weather and the feeding. */
+    bool cats = false;
+    for (unsigned i = 0; i < settings->home_count; ++i)
+        cats = cats || (strcmp(settings->home_order[i], "cats") == 0 && buddy_settings_app_on(settings, "cats"));
+    buddy_home_side_settings(cats, settings->weather_enabled);
+    /* The desk clock stands in the middle of the cards it takes turns with. */
+    if (BOARD_DISPLAY_WIDTH >= 800 && home.week) {
+        lv_text_align_t align = cats ? LV_TEXT_ALIGN_CENTER : LV_TEXT_ALIGN_LEFT;
+        lv_obj_set_x(home.time, cats ? 28 : 42); lv_obj_set_style_text_align(home.time, align, 0);
+        lv_obj_set_x(home.date, cats ? 34 : 44); lv_obj_set_style_text_align(home.date, align, 0);
+        lv_obj_set_x(home.week, cats ? 78 : 44);
+    }
+    /* Room for the dots under the caption. */
+    if (BOARD_DISPLAY_WIDTH >= 800) lv_obj_set_y(home.greeting, cats ? 388 : 400);
     lv_obj_t *last = NULL;
     const bool tiny = BOARD_DISPLAY_HEIGHT < 400;
     int shown = 0;
@@ -399,6 +439,8 @@ void buddy_home_apply_settings(const buddy_settings_t *settings)
         lv_obj_t *row = home.rows[app];
         /* The smallest screen packs the rows it shows, 64 px apart. */
         lv_obj_set_y(row,tiny?(home.rows_top?home.rows_top:132)+shown*64:BOARD_DISPLAY_WIDTH<800?(home.rows_top?home.rows_top:228)+(int)i*76:(settings->home_count > 4 ? 49 + (int)i * 76 : 67 + (int)i * 89));
+        /* The cats' three shortcuts share the whole height. */
+        if (cats && BOARD_DISPLAY_WIDTH >= 800 && settings->home_count == 3) lv_obj_set_y(row, 88 + (int)i * 112);
         lv_obj_set_height(row, tiny ? 58 : settings->home_count > 4 ? 70 : 78);
         lv_obj_clear_flag(row, LV_OBJ_FLAG_HIDDEN);
         if (home.lines[app]) { lv_obj_clear_flag(home.lines[app], LV_OBJ_FLAG_HIDDEN); last = home.lines[app]; }
@@ -419,7 +461,9 @@ void buddy_home_apply_settings(const buddy_settings_t *settings)
 
 void buddy_home_tick(void)
 {
-    if (!home.page || !home.crab || lv_obj_has_flag(home.page, LV_OBJ_FLAG_HIDDEN)) return;
+    if (!home.page || lv_obj_has_flag(home.page, LV_OBJ_FLAG_HIDDEN)) return;
+    buddy_home_side_tick();
+    if (!home.crab) return;
     uint32_t elapsed = lv_tick_elaps(home.reaction_tick);
     if (home.reacting && elapsed >= 4800) {
         home.reacting = false;
@@ -436,18 +480,7 @@ void buddy_home_tick(void)
         if (lv_obj_get_y(home.crab) != y) lv_obj_set_y(home.crab, y);
     }
     const lv_img_dsc_t *source = &buddy_mascot_frames[state][frame];
-    if (!home.pixels) { lv_img_set_src(home.crab, source); return; }
-    memcpy(home.pixels, source->data, 64);
-    for (unsigned y = 0; y < 48; ++y) {
-        uint8_t *row = home.pixels + 64 + y * CRAB_SCALE * (CRAB_SIZE / 2);
-        for (unsigned x = 0; x < 48; ++x) {
-            unsigned pair = source->data[64 + y * 24 + x / 2];
-            unsigned pixel = x % 2 ? pair & 15 : pair >> 4;
-            for (unsigned s = 0; s < CRAB_SCALE / 2; ++s) row[x * (CRAB_SCALE / 2) + s] = (pixel << 4) | pixel;
-        }
-        for (unsigned s = 1; s < CRAB_SCALE; ++s) memcpy(row + s * (CRAB_SIZE / 2), row, CRAB_SIZE / 2);
-    }
-    lv_img_cache_invalidate_src(&home.frame); lv_img_set_src(home.crab, &home.frame); lv_obj_invalidate(home.crab);
+    if (!buddy_home_side_covers()) buddy_home_mascot_draw(home.crab, &home.frame, home.pixels, source);
 }
 
 /* ---- Home's entry: the shell's own home base, always on ---- */

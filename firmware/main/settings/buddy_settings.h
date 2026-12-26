@@ -52,6 +52,10 @@ esp_err_t buddy_settings_save(const buddy_settings_t *settings);
 /* The UI is built once per boot, so a different look needs a restart. */
 bool buddy_settings_restart_needed(const buddy_settings_t *settings);
 
+/* Displays set up for the cats before Home showed the feeding opened the Cats app by themselves; now Home
+ * is their screen. Changes nothing unless the settings are exactly that setup's. */
+void buddy_settings_cats_on_home(buddy_settings_t *settings);
+
 /* Whether a comma-separated key list holds `key`. */
 static inline bool buddy_settings_list_has(const char *list, const char *key)
 {

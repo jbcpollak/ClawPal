@@ -28,6 +28,14 @@ void sim_tap_overlay(const char *text);
  * as plugins read them with cp_location and cp_clock_24h. Scenes start in Warsaw, 24-hour. */
 void sim_set_location(const char *name, double latitude, double longitude);
 void sim_set_clock_24h(bool on);
+/* Lets this scene show the mascot in the looks without one (Home's feeding, where it is asked for). */
+void sim_allow_mascot(void);
+/* The weather comes, or its fetch fails. */
+void sim_weather(bool available);
+/* Moves the display's clock, which reads 10:24 as scenes start. */
+void sim_shift_clock(int seconds);
+/* Home's shortcuts, by the apps' keys. */
+void sim_set_home(const char *const *keys, unsigned count);
 /* Home's Apps menu, opened from its footer; then one page further down it. */
 void sim_open_menu(void);
 void sim_scroll(void);

@@ -246,6 +246,17 @@ esp_err_t buddy_settings_save(const buddy_settings_t *settings)
     return result;
 }
 
+void buddy_settings_cats_on_home(buddy_settings_t *settings)
+{
+    static const char *const before[BUDDY_HOME_SLOTS] = {"cats", "weather", "clock", "timer", "wifi"};
+    if (strcmp(settings->offline_app, "cats") != 0 || settings->home_count != BUDDY_HOME_SLOTS) return;
+    for (unsigned i = 0; i < BUDDY_HOME_SLOTS; ++i) if (strcmp(settings->home_order[i], before[i]) != 0) return;
+    settings->home_count = 3;
+    strcpy(settings->offline_app, "home");
+    /* Nearly black, Home could not be read, and its first tap would only wake it. */
+    settings->home_dim_seconds = 0;
+}
+
 static esp_err_t load_settings(void);
 esp_err_t buddy_settings_init(void)
 {
@@ -270,7 +281,7 @@ static esp_err_t load_settings(void)
         const cJSON *saved_language=cJSON_GetObjectItemCaseSensitive(json,"language");
         if(cJSON_IsString(saved_language)&&!buddy_language_supported(saved_language->valuestring))cJSON_ReplaceItemInObjectCaseSensitive(json,"language",cJSON_CreateString("en"));
         bool valid = buddy_settings_parse(json, &restored); cJSON_Delete(json);
-        if (valid) { current = restored; current.revision = 1; nvs_close(nvs); return ESP_OK; }
+        if (valid) { buddy_settings_cats_on_home(&restored); current = restored; current.revision = 1; nvs_close(nvs); return ESP_OK; }
     }
     size=sizeof(current.language); nvs_get_str(nvs,"language",current.language,&size);
     if(!buddy_language_supported(current.language))strcpy(current.language,"en");

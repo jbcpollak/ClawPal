@@ -6,13 +6,21 @@ namespace and flashes it with esptool. The firmware reads the look when no saved
 stored settings (Wi-Fi, saved display settings) are erased too. No pairing: over USB the display
 takes the host's requests unsigned (docs/PROTOCOL.md).
 
-Usage, in the ESP-IDF environment:
+Usage, in the ESP-IDF environment, or on a Mac with Docker (scripts/mac_idf.py):
   python scripts/write-display-settings.py --port /dev/ttyACM0                  (studio look)
   python scripts/write-display-settings.py --theme crab --port /dev/ttyACM0
   python scripts/write-display-settings.py --output nvs.bin   (build the image only)
+
+--cats sets the display up to run on its own, with no PC after this: Home turns between the clock, the weather and
+whose turn it is to feed the cats, the apps a PC feeds are off, and it keeps the clock's zone and the weather's place, which the PC otherwise sends. Join Wi-Fi in
+its Wi-Fi app afterwards. The names go only into the display's flash (and any --output image):
+  python scripts/write-display-settings.py --port /dev/ttyACM0 --cats --timezone America/New_York \\
+      --city "New York" --latitude 40.71 --longitude -74.01 --12-hour --fahrenheit --names "One,Two,Three,Four"
 """
 from pathlib import Path
-import argparse, csv, json, os, subprocess, sys, tempfile
+import argparse, csv, json, os, shutil, subprocess, sys, tempfile
+
+import mac_idf
 
 # The NVS generator and esptool need ESP-IDF's own Python; restart under it when started any other
 # way (such as from linux/.venv).
@@ -36,19 +44,84 @@ def nvs_partition():
     return found.pop()
 
 
+def cats_rows(args, parser, accent):
+    """The NVS rows that make a standalone cats display: its whole settings record, and the names."""
+    sys.path.insert(0, str(ROOT / 'linux'))
+    from clawpal_linux.clock import host_timezone
+    zone = host_timezone(args.timezone) if args.timezone else None
+    if not zone:
+        parser.error('--cats needs --timezone, a zone name such as America/New_York')
+    if args.latitude is None or args.longitude is None or not (-90 <= args.latitude <= 90 and -180 <= args.longitude <= 180):
+        parser.error('--cats needs --latitude and --longitude for the weather')
+    if not 0 < len(args.city.encode()) < 64:
+        parser.error('--city must be 1 to 63 bytes')
+    record = {
+        'schema': 14, 'language': 'en', 'theme': args.theme, 'accent': accent, 'show_version': False, 'hide_frame': False,
+        'apps_off': ['pc_monitor', 'music', 'codex', 'claude', 'shortcuts', 'audio', 'printer', 'pins'],
+        'home_order': ['cats', 'weather', 'clock'], 'offline_app': 'home',
+        'use_24h': not args.twelve_hour, 'weather_enabled': True, 'weather_fahrenheit': args.fahrenheit,
+        'city': args.city, 'latitude': args.latitude, 'longitude': args.longitude, 'timezone': zone,
+        'dim_behavior': 1, 'dim_after_seconds': 300, 'dim_brightness': 40, 'home_dim_seconds': 0,
+        # The screen goes dark at night until touched; not so late that it hides the morning feeding.
+        'night_enabled': True, 'night_start': 23, 'night_end': 5}
+    rows = [['display_cfg', 'data', 'string', json.dumps(record, separators=(',', ':'))], ['timezone', 'data', 'string', zone]]
+    if args.names:
+        names = [name.strip() for name in args.names.split(',')]
+        if len(names) != 4 or not all(0 < len(name) <= 12 and name.isascii() and name.isprintable() for name in names):
+            parser.error('--names needs four names of 1 to 12 plain characters, separated by commas')
+        rows += [['cats', 'namespace', '', ''], ['names', 'data', 'string', ','.join(names)]]
+    return rows
+
+
+def on_mac(args):
+    """Makes the image in ESP-IDF's container, then keeps it or flashes it from the Mac. It may hold names, so the
+    working copy goes when this ends."""
+    given, skip = [], False
+    for argument in sys.argv[1:]:
+        if skip or argument.startswith(('--port=', '--output=')):
+            skip = False
+        elif argument in ('--port', '--output'):
+            skip = True
+        else:
+            given.append(argument)
+    with tempfile.TemporaryDirectory() as folder:
+        image = Path(folder).resolve() / 'nvs.bin'
+        if code := mac_idf.run(Path(__file__).resolve(), *given, '--output', str(image), mount=image.parent):
+            sys.exit(code)
+        if args.output:
+            shutil.copyfile(image, args.output)
+            print(f'Copied to {args.output}')
+            return
+        mac_idf.flash(args.port, nvs_partition()[0], str(image))
+    print('Display settings written')
+
+
 def main():
     looks = json.loads((ROOT / 'themes/themes.json').read_text(encoding='utf-8'))
     themes = {theme['id']: theme for theme in looks['themes']}
     accents = [accent['id'] for accent in looks['accents']]
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0], allow_abbrev=False)
     parser.add_argument('--theme', default='studio', choices=list(themes))
     parser.add_argument('--accent', choices=accents, help='used by looks with accents (see themes/themes.json)')
+    cats = parser.add_argument_group('a standalone cat-feeding display')
+    cats.add_argument('--cats', action='store_true', help='show the feeding on Home and need no PC')
+    cats.add_argument('--timezone', help='a zone name, e.g. America/New_York')
+    cats.add_argument('--city', default='Weather', help='the name shown with the weather')
+    cats.add_argument('--latitude', type=float)
+    cats.add_argument('--longitude', type=float)
+    cats.add_argument('--12-hour', dest='twelve_hour', action='store_true')
+    cats.add_argument('--fahrenheit', action='store_true')
+    cats.add_argument('--names', help='the four people in turn order, separated by commas')
     target = parser.add_mutually_exclusive_group(required=True)
-    target.add_argument('--port', help='flash over USB, e.g. /dev/ttyACM0')
+    target.add_argument('--port', help='flash over USB, e.g. /dev/ttyACM0, or auto to find the display')
     target.add_argument('--output', type=Path, help='only write the NVS image to this file')
     args = parser.parse_args()
+    extra = cats_rows(args, parser, args.accent or accents[0]) if args.cats else []
     if args.accent and not themes[args.theme]['flags'].get('accents'):
         print(f'Note: the {args.theme} look ignores accents; saving {args.accent} anyway for a later look.')
+
+    if mac_idf.needed():
+        return on_mac(args)
 
     idf = os.environ.get('IDF_PATH')
     generator = Path(idf or '') / 'components/nvs_flash/nvs_partition_generator/nvs_partition_gen.py'
@@ -60,6 +133,7 @@ def main():
         rows = [['key', 'type', 'encoding', 'value'], ['buddy', 'namespace', '', ''], ['theme', 'data', 'string', args.theme]]
         if args.accent:
             rows.append(['accent', 'data', 'string', args.accent])
+        rows += extra
         with values.open('w', newline='', encoding='utf-8') as out:
             csv.writer(out).writerows(rows)
         image = args.output or Path(folder) / 'nvs.bin'
@@ -69,7 +143,7 @@ def main():
             print(f'Wrote {image} for the NVS partition at {offset}')
             return
         # default_reset puts the display into download mode over its USB port; hard_reset restarts it.
-        subprocess.run([sys.executable, '-m', 'esptool', '--chip', 'esp32s3', '--port', args.port,
+        subprocess.run([sys.executable, '-m', 'esptool', '--chip', 'esp32s3', *([] if args.port == 'auto' else ['--port', args.port]),
                         '--before', 'default_reset', '--after', 'hard_reset', 'write_flash', offset, str(image)], check=True)
     print(f'Display settings written: theme={args.theme}' + (f', accent={args.accent}' if args.accent else ''))
 

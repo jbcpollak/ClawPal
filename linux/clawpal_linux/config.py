@@ -48,7 +48,7 @@ def load_location(path: Path = DEFAULT_PATH) -> Place | None:
 
 # The display's apps (firmware/main/ui/buddy_apps.c); Home is always there and isn't listed.
 APP_KEYS = ("pc_monitor", "clock", "music", "timer", "codex", "weather", "claude", "shortcuts", "audio", "printer",
-            "pins", "wifi")
+            "pins", "wifi", "cats")
 HOME_SLOTS = 5
 
 

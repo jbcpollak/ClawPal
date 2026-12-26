@@ -336,3 +336,82 @@ void kit_hour_text(char *buffer, size_t size, const struct tm *local)
              buddy_ui_env()->settings->use_24h ? "" : BT(local->tm_hour < 12 ? BT_AM : BT_PM));
 }
 
+/* ---- The keyboard: lower and upper case, and every printable symbol on the third page ---- */
+#define KB(w) (LV_BTNMATRIX_CTRL_POPOVER | (w))
+#define KB_FLAGS LV_KEYBOARD_CTRL_BTN_FLAGS
+static const char *const map_lower[] = {
+    "1#", "q", "w", "e", "r", "t", "y", "u", "i", "o", "p", LV_SYMBOL_BACKSPACE, "\n",
+    "ABC", "a", "s", "d", "f", "g", "h", "j", "k", "l", "\n",
+    "_", "-", "z", "x", "c", "v", "b", "n", "m", ".", ",", ":", "\n",
+    LV_SYMBOL_LEFT, " ", LV_SYMBOL_RIGHT, LV_SYMBOL_OK, ""};
+static const char *const map_upper[] = {
+    "1#", "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", LV_SYMBOL_BACKSPACE, "\n",
+    "abc", "A", "S", "D", "F", "G", "H", "J", "K", "L", "\n",
+    "_", "-", "Z", "X", "C", "V", "B", "N", "M", ".", ",", ":", "\n",
+    LV_SYMBOL_LEFT, " ", LV_SYMBOL_RIGHT, LV_SYMBOL_OK, ""};
+static const lv_btnmatrix_ctrl_t ctrl_letters[] = {
+    KB_FLAGS | 5, KB(4), KB(4), KB(4), KB(4), KB(4), KB(4), KB(4), KB(4), KB(4), KB(4), LV_BTNMATRIX_CTRL_CHECKED | 7,
+    KB_FLAGS | 6, KB(3), KB(3), KB(3), KB(3), KB(3), KB(3), KB(3), KB(3), KB(3),
+    KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1),
+    LV_BTNMATRIX_CTRL_CHECKED | 2, 6, LV_BTNMATRIX_CTRL_CHECKED | 2, KB_FLAGS | 2};
+static const char *const map_symbols[] = {
+    "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", LV_SYMBOL_BACKSPACE, "\n",
+    "abc", "!", "@", "#", "$", "%", "^", "&", "*", "(", ")", "\n",
+    "~", "`", "+", "=", "{", "}", "[", "]", "|", "\\", ";", "\n",
+    "-", "_", "'", "\"", "<", ">", "/", "?", ":", ",", ".", "\n",
+    LV_SYMBOL_LEFT, " ", LV_SYMBOL_RIGHT, LV_SYMBOL_OK, ""};
+static const lv_btnmatrix_ctrl_t ctrl_symbols[] = {
+    KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), LV_BTNMATRIX_CTRL_CHECKED | 2,
+    KB_FLAGS | 2, KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1),
+    KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1),
+    KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1),
+    LV_BTNMATRIX_CTRL_CHECKED | 2, 6, LV_BTNMATRIX_CTRL_CHECKED | 2, KB_FLAGS | 2};
+
+void kit_field_style(lv_obj_t *field)
+{
+    lv_obj_set_style_bg_color(field, kit_color(BUDDY_COLOR_SURFACE), 0);
+    lv_obj_set_style_bg_opa(field, LV_OPA_COVER, 0);
+    lv_obj_set_style_border_color(field, kit_color(C_RULE), 0);
+    lv_obj_set_style_border_color(field, kit_color(C_ACCENT), LV_STATE_FOCUSED);
+    lv_obj_set_style_border_width(field, 1, 0);
+    lv_obj_set_style_radius(field, buddy_theme_round(8), 0);
+    lv_obj_set_style_text_color(field, kit_color(C_TEXT), 0);
+    lv_obj_set_style_text_font(field, &buddy_language_font_20, 0);
+    lv_obj_set_style_pad_hor(field, 12, 0);
+    lv_obj_set_style_pad_ver(field, 10, 0);
+    lv_obj_set_style_text_color(field, kit_color(C_MUTED), LV_PART_TEXTAREA_PLACEHOLDER);
+    lv_obj_set_style_border_color(field, kit_color(C_ACCENT), LV_PART_CURSOR | LV_STATE_FOCUSED);
+    lv_obj_set_style_border_width(field, 2, LV_PART_CURSOR | LV_STATE_FOCUSED);
+    lv_obj_set_style_border_side(field, LV_BORDER_SIDE_LEFT, LV_PART_CURSOR | LV_STATE_FOCUSED);
+    lv_obj_set_style_bg_opa(field, LV_OPA_TRANSP, LV_PART_CURSOR);
+    lv_obj_clear_flag(field, LV_OBJ_FLAG_SCROLL_ON_FOCUS);
+}
+
+lv_obj_t *kit_keyboard(lv_obj_t *parent, int x, int y, int w, int h)
+{
+    lv_obj_t *keyboard = lv_keyboard_create(parent);
+    /* A new keyboard aligns itself to its parent's bottom; place it from the top like the rest. */
+    lv_obj_set_align(keyboard, LV_ALIGN_TOP_LEFT);
+    lv_obj_set_pos(keyboard, x, y);
+    lv_obj_set_size(keyboard, w, h);
+    lv_keyboard_set_map(keyboard, LV_KEYBOARD_MODE_TEXT_LOWER, (const char **)map_lower, ctrl_letters);
+    lv_keyboard_set_map(keyboard, LV_KEYBOARD_MODE_TEXT_UPPER, (const char **)map_upper, ctrl_letters);
+    lv_keyboard_set_map(keyboard, LV_KEYBOARD_MODE_SPECIAL, (const char **)map_symbols, ctrl_symbols);
+    lv_keyboard_set_mode(keyboard, LV_KEYBOARD_MODE_TEXT_LOWER);
+    lv_obj_set_style_bg_color(keyboard, kit_color(BUDDY_COLOR_BG), 0);
+    lv_obj_set_style_bg_opa(keyboard, LV_OPA_COVER, 0);
+    lv_obj_set_style_border_width(keyboard, 0, 0);
+    lv_obj_set_style_radius(keyboard, 0, 0);
+    lv_obj_set_style_pad_all(keyboard, 8, 0);
+    lv_obj_set_style_pad_gap(keyboard, 6, 0);
+    lv_obj_set_style_text_font(keyboard, &buddy_language_font_20, LV_PART_ITEMS);
+    lv_obj_set_style_text_color(keyboard, kit_color(C_TEXT), LV_PART_ITEMS);
+    lv_obj_set_style_bg_color(keyboard, kit_color(BUDDY_COLOR_PRESSED), LV_PART_ITEMS);
+    lv_obj_set_style_bg_color(keyboard, kit_color(C_RULE), LV_PART_ITEMS | LV_STATE_CHECKED);
+    lv_obj_set_style_bg_color(keyboard, kit_color(C_ACCENT), LV_PART_ITEMS | LV_STATE_PRESSED);
+    lv_obj_set_style_text_color(keyboard, kit_color(C_TEXT), LV_PART_ITEMS | LV_STATE_CHECKED);
+    lv_obj_set_style_radius(keyboard, buddy_theme_round(6), LV_PART_ITEMS);
+    lv_obj_set_style_border_width(keyboard, 0, LV_PART_ITEMS);
+    lv_obj_set_style_shadow_width(keyboard, 0, LV_PART_ITEMS);
+    return keyboard;
+}

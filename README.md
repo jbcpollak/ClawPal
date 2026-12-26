@@ -32,6 +32,7 @@ What changed from the original:
 | **Printer** | Bambu Lab printers on your network, read-only, with a camera still every 10 seconds |
 | **Weather** | Fetched by the display from Open-Meteo, for the place you set on the PC |
 | **Clock and timer** | In this PC's time zone and 12/24-hour format |
+| **Cat Schedule** | Whose turn it is to feed the cats, with the time and weather, also on Home; needs no PC ([docs/CATS.md](docs/CATS.md)) |
 | **Wi-Fi** | Joins the display to your Wi-Fi from its own screen |
 
 The firmware also has Codex, Shortcuts, Audio mixer, Screen Pin, plugin and synced-lyrics support from the
@@ -42,7 +43,8 @@ original. Nothing on Linux feeds them yet.
 - **A Waveshare ESP32-S3-Touch-LCD-4.3** (the one without the B). Its **USB** port carries the link to the PC; its
   **UART** port carries the display's log and can flash it too.
 - **A USB data cable.** A charge-only cable won't do.
-- **A Linux PC.** Development happens in the devcontainer in `.devcontainer/` (ESP-IDF 5.5.2, Python), and the host
+- **A Linux PC, or a Mac.** A Mac can build, flash and simulate everything with Docker and Python
+  ([Building](docs/BUILDING.md#on-a-mac)); the host shows less there. On Linux, development happens in the devcontainer in `.devcontainer/` (ESP-IDF 5.5.2, Python), and the host
   runs either there or directly on the PC.
 - **2.4 GHz Wi-Fi** for the weather and the clock (optional).
 

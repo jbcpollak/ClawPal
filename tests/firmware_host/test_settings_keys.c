@@ -99,8 +99,25 @@ static bool round_trips(const buddy_settings_t *s)
     return same;
 }
 
+/* A display set up for the cats before Home showed the feeding moves to Home; any other is left alone. */
+static void cats_on_home_checks(void)
+{
+    buddy_settings_t cats = {.home_count = 5, .home_order = {"cats", "weather", "clock", "timer", "wifi"}, .offline_app = "cats", .home_dim_seconds = 300};
+    buddy_settings_t other = cats, before;
+    strcpy(other.home_order[4], "pins");
+    before = other;
+    buddy_settings_cats_on_home(&other);
+    check(memcmp(&other, &before, sizeof(other)) == 0, "other Home shortcuts are left alone");
+    buddy_settings_cats_on_home(&cats);
+    check(cats.home_count == 3 && !strcmp(cats.offline_app, "home") && cats.home_dim_seconds == 0 && !strcmp(cats.home_order[2], "clock"), "the cats' first setup moves to Home");
+    cJSON *json = buddy_settings_json(&cats);
+    check(json && !strcmp(cJSON_GetStringValue(cJSON_GetObjectItem(json, "offline_app")), "home"), "Home is a setting the display can keep");
+    cJSON_Delete(json);
+}
+
 static void key_settings_checks(void)
 {
+    cats_on_home_checks();
     buddy_settings_t parsed;
     /* Every old schema, with every app it could name switched off one at a time, and all on. */
     bool all = true, trips = true;

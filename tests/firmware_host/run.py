@@ -3,6 +3,7 @@
 Usage: python tests/firmware_host/run.py [--cjson DIR] [--fuzz N]
 DIR holds cJSON.c/cJSON.h; it defaults to ESP-IDF's copy under $IDF_PATH.
 N is the number of mutated telemetry messages to try (default 200000).
+On a Mac without ESP-IDF it runs in the project's container (scripts/mac_idf.py).
 Uses $CC, gcc, cc or clang, falling back to `python -m ziglang cc`.
 """
 import argparse, importlib.util, os, pathlib, shutil, subprocess, sys, tempfile
@@ -10,6 +11,8 @@ import argparse, importlib.util, os, pathlib, shutil, subprocess, sys, tempfile
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 MAIN = REPO / "firmware" / "main"
+sys.path.insert(0, str(REPO / "scripts"))
+import mac_idf
 
 
 def compiler():
@@ -31,13 +34,15 @@ def main():
     parser.add_argument("--mbedtls", type=pathlib.Path, default=pathlib.Path(idf) / "components/mbedtls/mbedtls" if idf else None,
                         help="ESP-IDF's mbedTLS, for the plugin signature checks")
     args = parser.parse_args()
+    if not args.cjson and mac_idf.needed():
+        sys.exit(mac_idf.run(pathlib.Path(__file__).resolve(), *sys.argv[1:]))
     if not args.cjson or not (args.cjson / "cJSON.c").exists():
         sys.exit("cJSON source not found; pass --cjson or set IDF_PATH")
     sources = [HERE / "test_parsers.c", MAIN / "settings/buddy_settings.c", MAIN / "ui/buddy_theme_data.c",
                MAIN / "weather/buddy_weather_parse.c",
                MAIN / "network/buddy_telemetry_parse.c", MAIN / "network/buddy_usb_frame.c", MAIN / "network/buddy_telemetry_sections.c", *sorted(MAIN.glob("apps/*/buddy_*_telemetry.c")),
                MAIN / "plugins/buddy_plugin_pkg.c", MAIN / "plugins/buddy_plugin_manifest.c", MAIN / "plugins/buddy_plugin_json.c",
-               MAIN / "network/buddy_shortcuts_parse.c", MAIN / "network/buddy_lyrics_parse.c", MAIN / "network/buddy_pin_jpeg.c", MAIN / "ui/buddy_shortcut_data.c", MAIN / "apps/printer/buddy_printer_watch.c",
+               MAIN / "network/buddy_shortcuts_parse.c", MAIN / "network/buddy_lyrics_parse.c", MAIN / "network/buddy_pin_jpeg.c", MAIN / "ui/buddy_shortcut_data.c", MAIN / "apps/printer/buddy_printer_watch.c", MAIN / "apps/cats/buddy_cats.c",
                args.cjson / "cJSON.c"]
     includes = [HERE / "shim", args.cjson, MAIN / "settings", MAIN / "weather", MAIN / "language", MAIN / "ui",
                 MAIN / "network", MAIN / "include", MAIN / "plugins", *sorted(p for p in (MAIN / "apps").iterdir() if p.is_dir())]

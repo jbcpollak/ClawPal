@@ -7,6 +7,8 @@ from __future__ import annotations
 
 import logging
 import socket
+import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -114,12 +116,23 @@ class _AmdSysfs:
         pass
 
 
+def mac_cpu_model() -> str | None:
+    """"Apple M3 Pro", on a Mac; None anywhere else."""
+    if sys.platform != "darwin":
+        return None
+    try:
+        return subprocess.run(["/usr/sbin/sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True,
+                              timeout=5).stdout.strip() or None
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
 class Metrics:
     def __init__(self) -> None:
         try:
             self._cpu_name = cpu_model(Path("/proc/cpuinfo").read_text())
         except OSError:
-            self._cpu_name = "CPU"
+            self._cpu_name = mac_cpu_model() or "CPU"
         self._gpu = None
         try:
             self._gpu = _Nvml()

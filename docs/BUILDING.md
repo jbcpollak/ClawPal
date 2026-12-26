@@ -4,6 +4,32 @@ Everything builds in the devcontainer in `.devcontainer/` (ESP-IDF 5.5.2 pinned 
 virtual environment), on a Linux PC. Outside it you need ESP-IDF **v5.5.2 with its submodules** and its ESP32-S3
 toolchain; run the commands below from an exported ESP-IDF environment.
 
+## On a Mac
+
+The same commands work on a Mac, without installing ESP-IDF. You need Docker Desktop or OrbStack running, and
+Python 3.10 or newer.
+
+```sh
+python3 scripts/build-firmware.py --flash                # build in the container, flash from the Mac
+python3 scripts/write-display-settings.py --port auto    # the display's settings, the same way
+python3 tests/firmware_host/run.py                       # the parser checks, in the container
+```
+
+Docker on a Mac can't reach USB devices, so `scripts/mac_idf.py` compiles in the container CI uses and flashes with
+esptool on the Mac, which it installs in `.tools/`. With no port named, it finds the display (`/dev/cu.usbmodem*`).
+If `IDF_PATH` is set, your own ESP-IDF is used for everything instead.
+
+The simulator runs natively and draws the same frames as on Linux:
+
+```sh
+python3 -m venv .tools/simulator
+.tools/simulator/bin/pip install --require-hashes -r tests/simulator/requirements.txt
+.tools/simulator/bin/python tests/simulator/run.py
+```
+
+The devcontainer itself is for Linux PCs. The host program (`scripts/start.sh`) runs on a Mac with less to show; see
+[linux/README.md](../linux/README.md#on-a-mac).
+
 ## Firmware
 
 ```sh
@@ -26,7 +52,8 @@ the CH343 is). The display's own Wi-Fi is for weather and time only and is set u
 
 The firmware is not signed and has no update slots: it is updated by flashing over USB, which keeps its saved
 settings. `python scripts/write-display-settings.py --port /dev/ttyACM0 [--theme T] [--accent A]` writes a fresh
-settings partition with a look; it erases the other saved settings, Wi-Fi included.
+settings partition with a look; it erases the other saved settings, Wi-Fi included. With `--cats` it sets the
+display up to run without a PC ([CATS.md](CATS.md)).
 
 ## The Linux host
 

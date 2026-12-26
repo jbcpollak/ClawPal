@@ -30,6 +30,9 @@ static const char text_0_activity_time_unknown[] = "Activity time unknown";
 static const char text_0_activity_unavailable[] = "Activity unavailable";
 static const char text_0_add_shortcuts_in_clawpal_on_your_pc[] = "Add shortcuts in ClawPal on your PC";
 static const char text_0_am[] = "AM";
+static const char text_0_app_cats_description[] = "Whose turn it is to feed them";
+static const char text_0_app_cats_name[] = "Cat Schedule";
+static const char text_0_app_cats_short[] = "Cats";
 static const char text_0_app_wifi_description[] = "Join a network for weather and time";
 static const char text_0_app_wifi_name[] = "Wi-Fi";
 static const char text_0_applying_your_new_look[] = "Applying your new look…";
@@ -47,6 +50,43 @@ static const char text_0_cached_lu_recorded_tasks[] = "Cached / %lu recorded tas
 static const char text_0_cached_snapshot[] = "Cached snapshot /";
 static const char text_0_cached_updated[] = "Cached / Updated";
 static const char text_0_carrying_your_very_important_stuff[] = "carrying your very important stuff";
+static const char text_0_cats_afternoon[] = "Afternoon";
+static const char text_0_cats_continuous[] = "Taking turns";
+static const char text_0_cats_continuous_hint[] = "Tap to move everyone's turn by one";
+static const char text_0_cats_done[] = "Done";
+static const char text_0_cats_evening[] = "Evening";
+static const char text_0_cats_fed_at[] = "Fed %s";
+static const char text_0_cats_hungry[] = "I'm hungry!";
+static const char text_0_cats_look[] = "Look";
+static const char text_0_cats_look_hint[] = "Choose a look. The display restarts into it.";
+#ifdef CLAWPAL_MASCOT_CRAB
+static const char text_0_cats_look_mascot[] = "Crab";
+#else
+static const char text_0_cats_look_mascot[] = "Cat";
+#endif
+#ifdef CLAWPAL_MASCOT_CRAB
+static const char text_0_cats_look_mascot_framed[] = "Crab, framed";
+#else
+static const char text_0_cats_look_mascot_framed[] = "Cat, framed";
+#endif
+static const char text_0_cats_look_plain[] = "Quiet";
+static const char text_0_cats_look_plain_framed[] = "Quiet, framed";
+static const char text_0_cats_look_restarting[] = "Restarting…";
+static const char text_0_cats_morning[] = "Morning";
+static const char text_0_cats_next_at[] = "Next feeding %s";
+static const char text_0_cats_not_saved[] = "Couldn't save. Try again.";
+static const char text_0_cats_rename[] = "Rename %s";
+static const char text_0_cats_save[] = "Save";
+static const char text_0_cats_schedule[] = "Schedule";
+static const char text_0_cats_tap_to_undo[] = "Tap to undo";
+static const char text_0_cats_tap_when_fed[] = "Tap when fed";
+static const char text_0_cats_thanks[] = "Thank you, %s!";
+static const char text_0_cats_tomorrow[] = "Tomorrow:  %s  ·  %s  ·  %s";
+static const char text_0_cats_undo[] = "Undo Feeding";
+static const char text_0_cats_up_next[] = "Up Next: %s";
+static const char text_0_cats_waiting[] = "Waiting for the time. Join Wi-Fi in the Wi-Fi app.";
+static const char text_0_cats_weekly[] = "Same every week";
+static const char text_0_cats_weekly_hint[] = "Tap a day to change who feeds";
 static const char text_0_claude[] = "Claude Code";
 static const char text_0_claude_code_needs_you[] = "Claude Code needs you";
 static const char text_0_claude_no_limits[] = "Enable Live Claude limits in ClawPal settings for account usage. Claude must be signed in to a supported subscription.";
@@ -584,6 +624,9 @@ static const char text_1_activity_time_unknown[] = "Czas aktywności nieznany";
 static const char text_1_activity_unavailable[] = "Aktywność niedostępna";
 static const char text_1_add_shortcuts_in_clawpal_on_your_pc[] = "Dodaj skróty w ClawPal na PC";
 static const char text_1_am[] = "AM";
+static const char text_1_app_cats_description[] = "Kto dziś karmi koty";
+static const char text_1_app_cats_name[] = "Karmienie kotów";
+static const char text_1_app_cats_short[] = "Koty";
 static const char text_1_app_wifi_description[] = "Sieć dla pogody i czasu";
 static const char text_1_app_wifi_name[] = "Wi-Fi";
 static const char text_1_applying_your_new_look[] = "Wprowadzam nowy wygląd…";
@@ -601,6 +644,43 @@ static const char text_1_cached_lu_recorded_tasks[] = "Zapis / Zadań: %lu";
 static const char text_1_cached_snapshot[] = "Zapis z pamięci /";
 static const char text_1_cached_updated[] = "Zapis / Odświeżono";
 static const char text_1_carrying_your_very_important_stuff[] = "niosę Twoje ważne sprawy";
+static const char text_1_cats_afternoon[] = "Po południu";
+static const char text_1_cats_continuous[] = "Po kolei";
+static const char text_1_cats_continuous_hint[] = "Dotknij, by przesunąć kolejkę";
+static const char text_1_cats_done[] = "Gotowe";
+static const char text_1_cats_evening[] = "Wieczorem";
+static const char text_1_cats_fed_at[] = "Nakarmione %s";
+static const char text_1_cats_hungry[] = "Jestem głodny!";
+static const char text_1_cats_look[] = "Wygląd";
+static const char text_1_cats_look_hint[] = "Wybierz wygląd. Ekran uruchomi się ponownie.";
+#ifdef CLAWPAL_MASCOT_CRAB
+static const char text_1_cats_look_mascot[] = "Krab";
+#else
+static const char text_1_cats_look_mascot[] = "Kot";
+#endif
+#ifdef CLAWPAL_MASCOT_CRAB
+static const char text_1_cats_look_mascot_framed[] = "Krab w ramce";
+#else
+static const char text_1_cats_look_mascot_framed[] = "Kot w ramce";
+#endif
+static const char text_1_cats_look_plain[] = "Spokojny";
+static const char text_1_cats_look_plain_framed[] = "Spokojny w ramce";
+static const char text_1_cats_look_restarting[] = "Uruchamiam ponownie…";
+static const char text_1_cats_morning[] = "Rano";
+static const char text_1_cats_next_at[] = "Karmienie o %s";
+static const char text_1_cats_not_saved[] = "Nie udało się zapisać. Spróbuj ponownie.";
+static const char text_1_cats_rename[] = "Zmień imię: %s";
+static const char text_1_cats_save[] = "Zapisz";
+static const char text_1_cats_schedule[] = "Grafik";
+static const char text_1_cats_tap_to_undo[] = "Dotknij, by cofnąć";
+static const char text_1_cats_tap_when_fed[] = "Dotknij po karmieniu";
+static const char text_1_cats_thanks[] = "Dziękuję, %s!";
+static const char text_1_cats_tomorrow[] = "Jutro:  %s  ·  %s  ·  %s";
+static const char text_1_cats_undo[] = "Cofnij";
+static const char text_1_cats_up_next[] = "Następnie: %s";
+static const char text_1_cats_waiting[] = "Czekam na godzinę. Połącz Wi-Fi w aplikacji Wi-Fi.";
+static const char text_1_cats_weekly[] = "Co tydzień tak samo";
+static const char text_1_cats_weekly_hint[] = "Dotknij dnia, by zmienić osobę";
 static const char text_1_claude[] = "Claude Code";
 static const char text_1_claude_code_needs_you[] = "Claude Code czeka na Ciebie";
 static const char text_1_claude_no_limits[] = "Włącz Aktualne limity Claude w ustawieniach ClawPal. Claude musi być zalogowany na koncie z obsługiwaną subskrypcją.";
@@ -1136,6 +1216,9 @@ const char *const buddy_language_texts[][BT_COUNT] = {
         text_0_activity_unavailable,
         text_0_add_shortcuts_in_clawpal_on_your_pc,
         text_0_am,
+        text_0_app_cats_description,
+        text_0_app_cats_name,
+        text_0_app_cats_short,
         text_0_app_wifi_description,
         text_0_app_wifi_name,
         text_0_applying_your_new_look,
@@ -1153,6 +1236,35 @@ const char *const buddy_language_texts[][BT_COUNT] = {
         text_0_cached_snapshot,
         text_0_cached_updated,
         text_0_carrying_your_very_important_stuff,
+        text_0_cats_afternoon,
+        text_0_cats_continuous,
+        text_0_cats_continuous_hint,
+        text_0_cats_done,
+        text_0_cats_evening,
+        text_0_cats_fed_at,
+        text_0_cats_hungry,
+        text_0_cats_look,
+        text_0_cats_look_hint,
+        text_0_cats_look_mascot,
+        text_0_cats_look_mascot_framed,
+        text_0_cats_look_plain,
+        text_0_cats_look_plain_framed,
+        text_0_cats_look_restarting,
+        text_0_cats_morning,
+        text_0_cats_next_at,
+        text_0_cats_not_saved,
+        text_0_cats_rename,
+        text_0_cats_save,
+        text_0_cats_schedule,
+        text_0_cats_tap_to_undo,
+        text_0_cats_tap_when_fed,
+        text_0_cats_thanks,
+        text_0_cats_tomorrow,
+        text_0_cats_undo,
+        text_0_cats_up_next,
+        text_0_cats_waiting,
+        text_0_cats_weekly,
+        text_0_cats_weekly_hint,
         text_0_claude,
         text_0_claude_code_needs_you,
         text_0_claude_no_limits,
@@ -1624,6 +1736,9 @@ const char *const buddy_language_texts[][BT_COUNT] = {
         text_1_activity_unavailable,
         text_1_add_shortcuts_in_clawpal_on_your_pc,
         text_1_am,
+        text_1_app_cats_description,
+        text_1_app_cats_name,
+        text_1_app_cats_short,
         text_1_app_wifi_description,
         text_1_app_wifi_name,
         text_1_applying_your_new_look,
@@ -1641,6 +1756,35 @@ const char *const buddy_language_texts[][BT_COUNT] = {
         text_1_cached_snapshot,
         text_1_cached_updated,
         text_1_carrying_your_very_important_stuff,
+        text_1_cats_afternoon,
+        text_1_cats_continuous,
+        text_1_cats_continuous_hint,
+        text_1_cats_done,
+        text_1_cats_evening,
+        text_1_cats_fed_at,
+        text_1_cats_hungry,
+        text_1_cats_look,
+        text_1_cats_look_hint,
+        text_1_cats_look_mascot,
+        text_1_cats_look_mascot_framed,
+        text_1_cats_look_plain,
+        text_1_cats_look_plain_framed,
+        text_1_cats_look_restarting,
+        text_1_cats_morning,
+        text_1_cats_next_at,
+        text_1_cats_not_saved,
+        text_1_cats_rename,
+        text_1_cats_save,
+        text_1_cats_schedule,
+        text_1_cats_tap_to_undo,
+        text_1_cats_tap_when_fed,
+        text_1_cats_thanks,
+        text_1_cats_tomorrow,
+        text_1_cats_undo,
+        text_1_cats_up_next,
+        text_1_cats_waiting,
+        text_1_cats_weekly,
+        text_1_cats_weekly_hint,
         text_1_claude,
         text_1_claude_code_needs_you,
         text_1_claude_no_limits,

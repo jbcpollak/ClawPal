@@ -1,7 +1,7 @@
 """Build the ClawPal display simulator with zig cc (pip install ziglang).
 
 Compiles the vendored LVGL 8.4, the unmodified firmware UI/asset/language
-sources and sim_main.c into .sim-output/clawpal_sim, a Linux program.
+sources and sim_main.c into .sim-output/clawpal_sim, a program for this Linux PC or Mac.
 
     python tests/simulator/build.py [--plugin <folder>]... [--out <folder>] [--mascot cat|crab]
 
@@ -18,6 +18,7 @@ import concurrent.futures as futures
 import hashlib
 import os
 import pathlib
+import platform
 import subprocess
 import sys
 
@@ -30,7 +31,11 @@ _args.add_argument("--mascot", choices=("cat", "crab"), default="cat")
 ARGS = _args.parse_args()
 EXTERNAL = [p.resolve() for p in ARGS.plugin]
 OUT = ARGS.out.resolve() if ARGS.out else REPO / ".sim-output"
-OBJ = OUT / "obj"
+# zig is told the system by name: on a Mac its own headers and libraries then stand in for Xcode's.
+MACHINE = "aarch64" if platform.machine().lower() in ("arm64", "aarch64") else "x86_64"
+TARGET = f"{MACHINE}-macos" if sys.platform == "darwin" else f"{MACHINE}-linux-gnu"
+# A Mac and a container may share this folder, so each system keeps its own objects.
+OBJ = OUT / ("obj" if TARGET == "x86_64-linux-gnu" else f"obj-{TARGET}")
 LVGL = REPO / "vendor" / "components" / "lvgl__lvgl"
 FW = REPO / "firmware" / "main"
 
@@ -39,7 +44,7 @@ INCLUDES = [HERE, HERE / "shim", LVGL, LVGL / "src", FW / "include", FW / "ui", 
             FW / "plugins", REPO / "plugins" / "sdk" / "include"]
 # Each app keeps its files in firmware/main/apps/<name>/.
 INCLUDES += sorted(p for p in (FW / "apps").iterdir() if p.is_dir())
-FLAGS = ["-O2", "-std=gnu17", "-target", "x86_64-linux-gnu", "-w",
+FLAGS = ["-O2", "-std=gnu17", "-target", TARGET, "-w",
          '-DLV_CONF_KCONFIG_EXTERNAL_INCLUDE="sdkconfig.h"', "-DLV_CONF_INCLUDE_SIMPLE",
          "-include", str(HERE / "shim" / "sim_force.h")] + [f"-I{p}" for p in INCLUDES]
 
@@ -55,6 +60,8 @@ def sources():
     files.append(FW / "network" / "buddy_pin_jpeg.c")
     # The display's Wi-Fi with fictional networks, for the Wi-Fi app and Home's mark.
     files.append(HERE / "sim_wifi.c")
+    # The Cats app's saved schedule, in memory.
+    files.append(HERE / "sim_cats.c")
     files.append(HERE / "sim_main.c")
     # Plugins: the host the display runs, a stand-in for its flash and loader, and the example
     # plugins compiled in (plugin_sources).
@@ -262,7 +269,7 @@ def main():
     # A response file keeps the long object list off the command line.
     rsp = OUT / "link.rsp"
     rsp.write_text("\n".join('"' + str(o).replace("\\", "/") + '"' for o in objs), encoding="utf-8")
-    link = [sys.executable, "-m", "ziglang", "cc", "-target", "x86_64-linux-gnu", "-O2", "-o", str(exe), "@" + str(rsp), "-lm"]
+    link = [sys.executable, "-m", "ziglang", "cc", "-target", TARGET, "-O2", "-o", str(exe), "@" + str(rsp), "-lm"]
     result = subprocess.run(link, capture_output=True, text=True)
     if result.returncode:
         print(result.stderr)

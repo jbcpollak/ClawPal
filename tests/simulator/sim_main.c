@@ -40,6 +40,7 @@ esp_err_t board_set_backlight(bool enabled) { (void)enabled; return ESP_OK; }
 
 static buddy_settings_t settings;
 buddy_settings_t buddy_settings_get(void) { return settings; }
+esp_err_t buddy_settings_save(const buddy_settings_t *saved) { settings = *saved; return ESP_OK; }
 
 /* Copied from firmware/main/weather/buddy_weather_parse.c (which needs cJSON). */
 const char *buddy_weather_description(int code, bool is_day)
@@ -535,6 +536,8 @@ static void boot(const uint8_t *order, unsigned count)
 
 
 /* Themes without a mascot must not show a crab anywhere; every crab frame is 4-bit indexed. */
+static bool mascot_allowed;
+void sim_allow_mascot(void){mascot_allowed=true;}
 static bool shows_crab(lv_obj_t *root){
     if(lv_obj_has_flag(root,LV_OBJ_FLAG_HIDDEN))return false;
     if(lv_obj_check_type(root,&lv_img_class)){const void *src=lv_img_get_src(root);
@@ -543,7 +546,7 @@ static bool shows_crab(lv_obj_t *root){
 }
 static void save_frame(const char *name){
     lv_refr_now(display);
-    if(!buddy_theme_has_mascot()&&(shows_crab(lv_scr_act())||shows_crab(lv_layer_top()))){fprintf(stderr,"A crab is visible in %s\n",name);exit(47);}char path[700];snprintf(path,sizeof(path),"%s/%s.ppm",out_dir,name);FILE *file=fopen(path,"wb");if(!file){perror(path);exit(1);}fprintf(file,"P6\n%d %d\n255\n",W,H);
+    if(!mascot_allowed&&!buddy_theme_has_mascot()&&(shows_crab(lv_scr_act())||shows_crab(lv_layer_top()))){fprintf(stderr,"A crab is visible in %s\n",name);exit(47);}char path[700];snprintf(path,sizeof(path),"%s/%s.ppm",out_dir,name);FILE *file=fopen(path,"wb");if(!file){perror(path);exit(1);}fprintf(file,"P6\n%d %d\n255\n",W,H);
     for(unsigned i=0;i<W*H;++i){uint16_t c=framebuffer[i];uint8_t rgb[]={((c>>11)&31)*255/31,((c>>5)&63)*255/63,(c&31)*255/31};fwrite(rgb,1,3,file);}fclose(file);
 }
 static lv_obj_t *find_label(lv_obj_t *root,const char *text){
@@ -946,6 +949,9 @@ void sim_tap(const char *text){tap_label(text);}
 void sim_tap_overlay(const char *text){tap_overlay_label(text);}
 void sim_set_location(const char *name,double latitude,double longitude){snprintf(settings.city,sizeof(settings.city),"%s",name?name:"");settings.latitude=latitude;settings.longitude=longitude;buddy_ui_apply_settings(&settings);live(100);}
 void sim_set_clock_24h(bool on){settings.use_24h=on;buddy_ui_apply_settings(&settings);live(100);}
+void sim_set_home(const char *const *keys,unsigned count){settings.home_count=(uint8_t)count;for(unsigned i=0;i<count;++i)snprintf(settings.home_order[i],sizeof(settings.home_order[i]),"%s",keys[i]);buddy_ui_apply_settings(&settings);live(100);}
+void sim_weather(bool available){weather.available=available;weather.failed=!available;buddy_ui_set_weather(&weather);live(300);}
+void sim_shift_clock(int seconds){clock_offset_s+=seconds;update_clock();live(300);}
 void sim_open_menu(void){buddy_ui_select_app(BUDDY_APP_HOME);live(600);tap(46,H-22,90);live(500);}
 void sim_scroll(void){scroll_page();}
 int sim_width(void){return W;}

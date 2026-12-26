@@ -66,6 +66,8 @@ class SnapshotTests(unittest.TestCase):
         session = {"pid": 99999, "pid_ns": "pid:[elsewhere]", "seen": NOW - 30}
         self.assertTrue(claude.alive(session, NOW, "pid:[here]"))
         self.assertFalse(claude.alive(session | {"seen": NOW - 200}, NOW, "pid:[here]"))
+        if not Path("/proc/self/stat").exists():
+            return  # a Mac has no /proc: every session goes by its status line
         mine = {"pid": os.getpid(), "pid_ns": "pid:[here]", "started": bridge.process_started(os.getpid()), "seen": 0}
         self.assertTrue(claude.alive(mine, NOW, "pid:[here]"))
         self.assertFalse(claude.alive(mine | {"started": 1}, NOW, "pid:[here]"))

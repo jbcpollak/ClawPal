@@ -21,7 +21,9 @@
     "thinking_very_crabfully": "thinking purrfectly hard",
     "doing_tiny_crab_things": "doing tiny cat things",
     "working_my_little_claws_off": "working my little paws off",
-    "a_little_crab_hello": "A little cat hello!"
+    "a_little_crab_hello": "A little cat hello!",
+    "cats_look_mascot": "Cat",
+    "cats_look_mascot_framed": "Cat, framed"
   },
   "display_studio": {
     "your_little_desk_companion": "Your desk, at a glance",
@@ -525,7 +527,39 @@
     "plugin_failed_title_s": "%s couldn't start",
     "plugin_developer_on": "Developer mode: on",
     "plugin_developer_off": "Developer mode: off",
-    "plugin_dev_badge": "DEV"
+    "plugin_dev_badge": "DEV",
+    "app_cats_name": "Cat Schedule",
+    "app_cats_description": "Whose turn it is to feed them",
+    "cats_morning": "Morning",
+    "cats_afternoon": "Afternoon",
+    "cats_evening": "Evening",
+    "cats_tap_when_fed": "Tap when fed",
+    "cats_tap_to_undo": "Tap to undo",
+    "cats_fed_at": "Fed %s",
+    "cats_tomorrow": "Tomorrow:  %s  ·  %s  ·  %s",
+    "cats_schedule": "Schedule",
+    "cats_done": "Done",
+    "cats_weekly": "Same every week",
+    "cats_continuous": "Taking turns",
+    "cats_weekly_hint": "Tap a day to change who feeds",
+    "cats_continuous_hint": "Tap to move everyone's turn by one",
+    "cats_rename": "Rename %s",
+    "cats_save": "Save",
+    "cats_waiting": "Waiting for the time. Join Wi-Fi in the Wi-Fi app.",
+    "cats_not_saved": "Couldn't save. Try again.",
+    "cats_undo": "Undo Feeding",
+    "cats_hungry": "I'm hungry!",
+    "cats_thanks": "Thank you, %s!",
+    "cats_look": "Look",
+    "cats_look_hint": "Choose a look. The display restarts into it.",
+    "cats_look_restarting": "Restarting…",
+    "cats_look_mascot": "Crab",
+    "cats_look_plain": "Quiet",
+    "cats_look_mascot_framed": "Crab, framed",
+    "cats_look_plain_framed": "Quiet, framed",
+    "app_cats_short": "Cats",
+    "cats_next_at": "Next feeding %s",
+    "cats_up_next": "Up Next: %s"
   },
   "formats": {
     "display": [
@@ -584,7 +618,13 @@
       "pins_count_u",
       "pins_empty_body_s",
       "pin_remove_body_s",
-      "pins_remove_all_body_u"
+      "pins_remove_all_body_u",
+      "cats_fed_at",
+      "cats_tomorrow",
+      "cats_rename",
+      "cats_thanks",
+      "cats_next_at",
+      "cats_up_next"
     ]
   }
 }

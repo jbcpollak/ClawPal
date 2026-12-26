@@ -18,10 +18,25 @@ class FakeDisplay:
         self.refuse = False
         self.read_bytes = 0  # encoded bytes taken from the port, as buddy_usb_link.c counts them
         self.echo = True
+        self.unsent = b""
+        # A Mac's pseudo-terminal holds little, and this end shares its thread with the one reading.
+        os.set_blocking(master, False)
         asyncio.get_running_loop().add_reader(master, self._on_read)
 
     def send(self, frame_type, chan, payload=b""):
-        os.write(self.master, frame.encode(frame_type, chan, payload))
+        self.unsent += frame.encode(frame_type, chan, payload)
+        self._flush()
+
+    def _flush(self):
+        try:
+            self.unsent = self.unsent[os.write(self.master, self.unsent):]
+        except BlockingIOError:
+            pass
+        loop = asyncio.get_running_loop()
+        if self.unsent:
+            loop.add_writer(self.master, self._flush)
+        else:
+            loop.remove_writer(self.master)
 
     def _on_read(self):
         data = os.read(self.master, 4096)
@@ -36,6 +51,7 @@ class FakeDisplay:
 
     def close(self):
         asyncio.get_running_loop().remove_reader(self.master)
+        asyncio.get_running_loop().remove_writer(self.master)
 
 
 class UsbLinkTests(unittest.IsolatedAsyncioTestCase):
@@ -81,14 +97,17 @@ class UsbLinkTests(unittest.IsolatedAsyncioTestCase):
             await asyncio.sleep(0.1)
             # Older firmware sends no CREDIT: nothing waits.
             self.display.echo = False
-            sock.sendall(b"x" * 8000)
+            # In tasks: a Mac's socket pair holds 8 KB, and a blocking send would stop the loop that empties it.
+            sock.setblocking(False)
+            loop = asyncio.get_running_loop()
+            await asyncio.wait_for(loop.sock_sendall(sock, b"x" * 8000), 2)
             await asyncio.sleep(0.3)
             self.assertGreater(self.display.read_bytes, 8000)
             # Once the display counts, no more than the window may be outstanding.
             self.display.send(frame.CREDIT, 0, self.display.read_bytes.to_bytes(2, "little"))
             await asyncio.sleep(0.1)
             counted = self.display.read_bytes
-            sock.sendall(b"y" * 20000)
+            sending = asyncio.create_task(loop.sock_sendall(sock, b"y" * 20000))
             await asyncio.sleep(0.3)
             self.assertLessEqual(self.display.read_bytes - counted, frame.WINDOW)
             self.assertGreater(self.display.read_bytes - counted, frame.WINDOW - 1100)
@@ -97,6 +116,7 @@ class UsbLinkTests(unittest.IsolatedAsyncioTestCase):
                 self.display.send(frame.CREDIT, 0, (self.display.read_bytes - counted).to_bytes(2, "little"))
                 counted = self.display.read_bytes
                 await asyncio.sleep(0.05)
+            await asyncio.wait_for(sending, 2)
             self.assertGreater(self.display.read_bytes, 28000)
             sock.close()
 

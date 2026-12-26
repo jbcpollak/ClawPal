@@ -46,37 +46,6 @@ static struct {
     buddy_wifi_status_t last;
 } wa;
 
-/* ---- The keyboard: lower and upper case, and every printable symbol on the third page ---- */
-#define KB(w) (LV_BTNMATRIX_CTRL_POPOVER | (w))
-#define KB_FLAGS LV_KEYBOARD_CTRL_BTN_FLAGS
-static const char *const map_lower[] = {
-    "1#", "q", "w", "e", "r", "t", "y", "u", "i", "o", "p", LV_SYMBOL_BACKSPACE, "\n",
-    "ABC", "a", "s", "d", "f", "g", "h", "j", "k", "l", "\n",
-    "_", "-", "z", "x", "c", "v", "b", "n", "m", ".", ",", ":", "\n",
-    LV_SYMBOL_LEFT, " ", LV_SYMBOL_RIGHT, LV_SYMBOL_OK, ""};
-static const char *const map_upper[] = {
-    "1#", "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", LV_SYMBOL_BACKSPACE, "\n",
-    "abc", "A", "S", "D", "F", "G", "H", "J", "K", "L", "\n",
-    "_", "-", "Z", "X", "C", "V", "B", "N", "M", ".", ",", ":", "\n",
-    LV_SYMBOL_LEFT, " ", LV_SYMBOL_RIGHT, LV_SYMBOL_OK, ""};
-static const lv_btnmatrix_ctrl_t ctrl_letters[] = {
-    KB_FLAGS | 5, KB(4), KB(4), KB(4), KB(4), KB(4), KB(4), KB(4), KB(4), KB(4), KB(4), LV_BTNMATRIX_CTRL_CHECKED | 7,
-    KB_FLAGS | 6, KB(3), KB(3), KB(3), KB(3), KB(3), KB(3), KB(3), KB(3), KB(3),
-    KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1),
-    LV_BTNMATRIX_CTRL_CHECKED | 2, 6, LV_BTNMATRIX_CTRL_CHECKED | 2, KB_FLAGS | 2};
-static const char *const map_symbols[] = {
-    "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", LV_SYMBOL_BACKSPACE, "\n",
-    "abc", "!", "@", "#", "$", "%", "^", "&", "*", "(", ")", "\n",
-    "~", "`", "+", "=", "{", "}", "[", "]", "|", "\\", ";", "\n",
-    "-", "_", "'", "\"", "<", ">", "/", "?", ":", ",", ".", "\n",
-    LV_SYMBOL_LEFT, " ", LV_SYMBOL_RIGHT, LV_SYMBOL_OK, ""};
-static const lv_btnmatrix_ctrl_t ctrl_symbols[] = {
-    KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), LV_BTNMATRIX_CTRL_CHECKED | 2,
-    KB_FLAGS | 2, KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1),
-    KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1),
-    KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1), KB(1),
-    LV_BTNMATRIX_CTRL_CHECKED | 2, 6, LV_BTNMATRIX_CTRL_CHECKED | 2, KB_FLAGS | 2};
-
 static const char *signal_word(int8_t rssi)
 {
     return rssi >= -60 ? BT(BT_WIFI_SIGNAL_STRONG) : rssi >= -72 ? BT(BT_WIFI_SIGNAL_GOOD) : BT(BT_WIFI_SIGNAL_WEAK);
@@ -85,26 +54,6 @@ static const char *signal_word(int8_t rssi)
 static void set_text(lv_obj_t *label, const char *text)
 {
     if (strcmp(lv_label_get_text(label), text) != 0) lv_label_set_text(label, text);
-}
-
-static void style_field(lv_obj_t *field)
-{
-    lv_obj_set_style_bg_color(field, kit_color(BUDDY_COLOR_SURFACE), 0);
-    lv_obj_set_style_bg_opa(field, LV_OPA_COVER, 0);
-    lv_obj_set_style_border_color(field, kit_color(C_RULE), 0);
-    lv_obj_set_style_border_color(field, kit_color(C_ACCENT), LV_STATE_FOCUSED);
-    lv_obj_set_style_border_width(field, 1, 0);
-    lv_obj_set_style_radius(field, buddy_theme_round(8), 0);
-    lv_obj_set_style_text_color(field, kit_color(C_TEXT), 0);
-    lv_obj_set_style_text_font(field, &buddy_language_font_20, 0);
-    lv_obj_set_style_pad_hor(field, 12, 0);
-    lv_obj_set_style_pad_ver(field, 10, 0);
-    lv_obj_set_style_text_color(field, kit_color(C_MUTED), LV_PART_TEXTAREA_PLACEHOLDER);
-    lv_obj_set_style_border_color(field, kit_color(C_ACCENT), LV_PART_CURSOR | LV_STATE_FOCUSED);
-    lv_obj_set_style_border_width(field, 2, LV_PART_CURSOR | LV_STATE_FOCUSED);
-    lv_obj_set_style_border_side(field, LV_BORDER_SIDE_LEFT, LV_PART_CURSOR | LV_STATE_FOCUSED);
-    lv_obj_set_style_bg_opa(field, LV_OPA_TRANSP, LV_PART_CURSOR);
-    lv_obj_clear_flag(field, LV_OBJ_FLAG_SCROLL_ON_FOCUS);
 }
 
 /* ---- The list ---- */
@@ -411,7 +360,7 @@ static lv_obj_t *create(lv_obj_t *screen)
     for (unsigned i = 0; i < 2; ++i) {
         lv_textarea_set_one_line(fields[i], true);
         lv_obj_set_height(fields[i], 50);
-        style_field(fields[i]);
+        kit_field_style(fields[i]);
         lv_obj_add_event_cb(fields[i], field_clicked, LV_EVENT_CLICKED, NULL);
     }
     wa.eye = kit_action_button(wa.join_view, LV_SYMBOL_EYE_OPEN, 718, 62, 54, 50, &wa.eye_label);
@@ -423,31 +372,8 @@ static lv_obj_t *create(lv_obj_t *screen)
     kit_prompt_primary(wa.join, caption, C_ACCENT);
     lv_obj_add_event_cb(wa.join, join_clicked, LV_EVENT_CLICKED, NULL);
 
-    wa.keyboard = lv_keyboard_create(wa.join_view);
-    /* A new keyboard aligns itself to its parent's bottom; place it from the top like the rest. */
-    lv_obj_set_align(wa.keyboard, LV_ALIGN_TOP_LEFT);
-    lv_obj_set_pos(wa.keyboard, 0, 176);
-    lv_obj_set_size(wa.keyboard, 800, 260);
-    lv_keyboard_set_map(wa.keyboard, LV_KEYBOARD_MODE_TEXT_LOWER, (const char **)map_lower, ctrl_letters);
-    lv_keyboard_set_map(wa.keyboard, LV_KEYBOARD_MODE_TEXT_UPPER, (const char **)map_upper, ctrl_letters);
-    lv_keyboard_set_map(wa.keyboard, LV_KEYBOARD_MODE_SPECIAL, (const char **)map_symbols, ctrl_symbols);
-    lv_keyboard_set_mode(wa.keyboard, LV_KEYBOARD_MODE_TEXT_LOWER);
+    wa.keyboard = kit_keyboard(wa.join_view, 0, 176, 800, 260);
     lv_obj_add_event_cb(wa.keyboard, keyboard_event, LV_EVENT_READY, NULL);
-    lv_obj_set_style_bg_color(wa.keyboard, kit_color(BUDDY_COLOR_BG), 0);
-    lv_obj_set_style_bg_opa(wa.keyboard, LV_OPA_COVER, 0);
-    lv_obj_set_style_border_width(wa.keyboard, 0, 0);
-    lv_obj_set_style_radius(wa.keyboard, 0, 0);
-    lv_obj_set_style_pad_all(wa.keyboard, 8, 0);
-    lv_obj_set_style_pad_gap(wa.keyboard, 6, 0);
-    lv_obj_set_style_text_font(wa.keyboard, &buddy_language_font_20, LV_PART_ITEMS);
-    lv_obj_set_style_text_color(wa.keyboard, kit_color(C_TEXT), LV_PART_ITEMS);
-    lv_obj_set_style_bg_color(wa.keyboard, kit_color(BUDDY_COLOR_PRESSED), LV_PART_ITEMS);
-    lv_obj_set_style_bg_color(wa.keyboard, kit_color(C_RULE), LV_PART_ITEMS | LV_STATE_CHECKED);
-    lv_obj_set_style_bg_color(wa.keyboard, kit_color(C_ACCENT), LV_PART_ITEMS | LV_STATE_PRESSED);
-    lv_obj_set_style_text_color(wa.keyboard, kit_color(C_TEXT), LV_PART_ITEMS | LV_STATE_CHECKED);
-    lv_obj_set_style_radius(wa.keyboard, buddy_theme_round(6), LV_PART_ITEMS);
-    lv_obj_set_style_border_width(wa.keyboard, 0, LV_PART_ITEMS);
-    lv_obj_set_style_shadow_width(wa.keyboard, 0, LV_PART_ITEMS);
 
     show_view(VIEW_LIST);
     kit_visible(wa.page, false);

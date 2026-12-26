@@ -15,13 +15,16 @@
 #include "esp_log.h"
 #include "esp_heap_caps.h"
 #include "esp_netif.h"
+#include "esp_sntp.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
 #include "freertos/task.h"
 
 #define REFRESH_US (15LL * 60 * 1000000)
-#define RETRY_US (5LL * 60 * 1000000)
+/* A failed fetch is tried again after 10 seconds, then twice as long each time, up to five minutes. */
+#define RETRY_FIRST_US (10LL * 1000000)
+#define RETRY_LAST_US (5LL * 60 * 1000000)
 #define STALE_SECONDS (30U * 60)
 #define EXPIRE_SECONDS (6U * 60 * 60)
 #define RESPONSE_CAPACITY BUDDY_WEATHER_RESPONSE_CAPACITY
@@ -104,7 +107,8 @@ static bool fetch_weather(buddy_weather_t *result, fetch_diagnostic_t *diagnosti
 
 static void weather_task(void *argument)
 {
-    int64_t next_fetch_us = 0;
+    int64_t next_fetch_us = 0, retry_us = RETRY_FIRST_US;
+    bool was_online = false;
     buddy_settings_t previous = {0};
     for (;;) {
         buddy_settings_t settings = buddy_settings_get();
@@ -112,11 +116,20 @@ static void weather_task(void *argument)
             settings.weather_enabled != previous.weather_enabled || buddy_settings_app_on(&settings, "weather") != buddy_settings_app_on(&previous, "weather") || strcmp(settings.city, previous.city)) {
             snprintf(weather_url, sizeof(weather_url), "https://api.open-meteo.com/v1/forecast?latitude=%.6f&longitude=%.6f&current=temperature_2m,weather_code,is_day,apparent_temperature,relative_humidity_2m,wind_speed_10m,precipitation&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_hours=25&forecast_days=5&timezone=auto&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&timeformat=unixtime", settings.latitude, settings.longitude);
             xSemaphoreTake(weather_lock, portMAX_DELAY); memset(&cached, 0, sizeof(cached)); received_us = 0; xSemaphoreGive(weather_lock);
-            next_fetch_us = 0;
+            next_fetch_us = 0; retry_us = RETRY_FIRST_US;
         }
         previous = settings;
+        /* Back on Wi-Fi: ask for the time now rather than when SNTP's own retry comes round, and let a
+         * fetch that failed as the network went try again. */
+        bool online = wifi_ready();
+        if (online && !was_online) {
+            if (time(NULL) < 1700000000) esp_sntp_restart();
+            if (cached.failed) next_fetch_us = 0;
+            retry_us = RETRY_FIRST_US;
+        }
+        was_online = online;
         /* Time is needed for TLS verification, independently of the paired PC. */
-        if ((settings.weather_enabled || buddy_settings_app_on(&settings, "weather")) && wifi_ready() && time(NULL) >= 1700000000 && esp_timer_get_time() >= next_fetch_us) {
+        if ((settings.weather_enabled || buddy_settings_app_on(&settings, "weather")) && online && time(NULL) >= 1700000000 && esp_timer_get_time() >= next_fetch_us) {
             buddy_weather_t reading;
             fetch_diagnostic_t diagnostic;
             bool success = fetch_weather(&reading, &diagnostic);
@@ -135,9 +148,11 @@ static void weather_task(void *argument)
             cached.tls_error = diagnostic.tls_error;
             cached.tls_flags = diagnostic.tls_flags;
             xSemaphoreGive(weather_lock);
-            next_fetch_us = now + (success ? REFRESH_US : RETRY_US);
+            next_fetch_us = now + (success ? REFRESH_US : retry_us);
             if (success) ESP_LOGI(TAG, "Current conditions and forecasts refreshed");
-            else ESP_LOGW(TAG, "Weather unavailable; retrying in five minutes");
+            else ESP_LOGW(TAG, "Weather unavailable (%s, HTTP %d, %s, TLS 0x%x); retrying in %d s", diagnostic.state, diagnostic.http_status,
+                          esp_err_to_name(diagnostic.error), (unsigned)diagnostic.tls_error, (int)(retry_us / 1000000));
+            retry_us = success ? RETRY_FIRST_US : retry_us * 2 > RETRY_LAST_US ? RETRY_LAST_US : retry_us * 2;
         }
         vTaskDelay(pdMS_TO_TICKS(1000));
     }

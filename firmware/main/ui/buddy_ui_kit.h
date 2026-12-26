@@ -19,6 +19,9 @@ lv_obj_t *kit_surface_card(lv_obj_t *parent, int radius);
 lv_obj_t *kit_progress_bar(lv_obj_t *parent, int x, int y, int width);
 lv_obj_t *kit_action_button(lv_obj_t *parent, const char *label, int x, int y, int width, int height, lv_obj_t **caption);
 void kit_button_enabled(lv_obj_t *button, bool enabled);
+/* An on-screen keyboard with every printable ASCII character, and the look of a text field it types in. */
+lv_obj_t *kit_keyboard(lv_obj_t *parent, int x, int y, int w, int h);
+void kit_field_style(lv_obj_t *field);
 
 /* Compact layouts (the 480 x 480 and 320 x 240 screens). */
 void kit_place(lv_obj_t *o, int x, int y, int w, int h);
