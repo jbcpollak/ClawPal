@@ -72,7 +72,7 @@ app gets all of those without asking. It only fills in the hooks it needs:
 `id` is a number below 32 that the script picked; the shell uses it to index its tables. Leave it.
 
 Other hooks are there when you need them: `second` for countdowns, `wants_screen` and
-`auto_open` to open by itself, `footer` for a note in the footer, `mascot` to set the cat's mood.
+`auto_open` to open by itself, `footer` for a note in the footer, `mascot` to set the mascot's mood.
 `flags` can add `BUDDY_APP_OFFLINE` so the app can be the one shown while the PC is away. Look
 at the built-in apps in `firmware/main/apps/` for each of them; Audio
 (`apps/audio/buddy_audio_app.c`) is the shortest.
@@ -99,7 +99,7 @@ static void theme(void)
 ```
 
 Two more: `buddy_theme_round(radius)` gives square looks their square corners, and
-`buddy_theme_has_mascot()` says whether the cat may appear (Studio and Crastudio have none, and
+`buddy_theme_has_mascot()` says whether the mascot may appear (Studio and Crastudio have none, and
 the simulator fails any frame that shows one). The cased looks' orange frame is drawn by the
 shell around every page, so the app needn't do anything for it.
 

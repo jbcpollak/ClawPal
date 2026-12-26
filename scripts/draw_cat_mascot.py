@@ -3,7 +3,7 @@
 
 Python standard library only. Each mood is a function of the frame number that stacks
 hand-placed pixel parts; every part gets a one-pixel ink outline. Writes
-assets/mascot/cat_<state>_sheet.png and palette.json; run generate_mascot.py afterwards.
+assets/mascot/cat/cat_<state>_sheet.png and palette.json; run generate_mascot.py afterwards.
 --check compares the pixels without writing.
 """
 
@@ -14,6 +14,8 @@ import struct
 import zlib
 
 from generate_mascot import COLUMNS, ROWS, SIZE, SOURCE, STATES, read_rgba_png
+
+FOLDER = SOURCE / "cat"
 
 FRAMES = COLUMNS * ROWS
 PALETTE = {
@@ -507,13 +509,13 @@ def main():
     parser.add_argument("--check", action="store_true", help="Compare the sheets' pixels without writing")
     args = parser.parse_args()
     for state in STATES:
-        path, pixels = SOURCE / f"cat_{state}_sheet.png", sheet(state)
+        path, pixels = FOLDER / f"cat_{state}_sheet.png", sheet(state)
         if not args.check:
             path.write_bytes(png(pixels))
         elif not path.exists() or read_rgba_png(path) != pixels:
             raise SystemExit(f"Sheet differs from its drawing: {path}")
     if not args.check:
-        (SOURCE / "palette.json").write_text(json.dumps(PALETTE, indent=2) + "\n", encoding="utf-8", newline="\n")
+        (FOLDER / "palette.json").write_text(json.dumps(PALETTE, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

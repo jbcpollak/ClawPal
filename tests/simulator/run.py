@@ -2,7 +2,7 @@
 
     python tests/simulator/run.py
 
-Frames go to .sim-output/frames/<look>[-printer|-pins|-noframe] and .sim-output/frames-lyrics/<look>;
+Frames go to .sim-output/frames/<look>[-printer|-pins|-noframe|-mascot-crab] and .sim-output/frames-lyrics/<look>;
 the review page is .sim-output/contact-sheet.html.
 """
 import pathlib
@@ -14,11 +14,13 @@ OUT = HERE.parent.parent / ".sim-output"
 SIM = OUT / "clawpal_sim"
 LOOKS = ("crab", "studio", "crabv2", "crastudio")
 CASED = ("crabv2", "crastudio")
+# The looks that show a mascot, run again in a build with the crab.
+MASCOT = ("crab", "crabv2")
 
 
-def run(name, frames, *args):
+def run(name, frames, *args, sim=SIM):
     frames.mkdir(parents=True, exist_ok=True)
-    if subprocess.run([str(SIM), str(frames), *args]).returncode:
+    if subprocess.run([str(sim), str(frames), *args]).returncode:
         sys.exit(f"Simulator check failed: {name}")
 
 
@@ -36,6 +38,10 @@ def main():
     # The cased looks again with their case left off.
     for look in CASED:
         run(f"{look} without its case", OUT / "frames" / f"{look}-noframe", look, "champagne", "noframe")
+    if subprocess.run([sys.executable, str(HERE / "build.py"), "--mascot", "crab"]).returncode:
+        sys.exit("Simulator build failed with the crab")
+    for look in MASCOT:
+        run(f"{look} with the crab", OUT / "frames" / f"{look}-mascot-crab", look, sim=OUT / "clawpal_sim_crab")
     if subprocess.run([sys.executable, str(HERE / "contact_sheet.py")]).returncode:
         sys.exit("Contact sheet failed")
 

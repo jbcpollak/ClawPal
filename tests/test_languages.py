@@ -48,5 +48,18 @@ class CatalogChecks(unittest.TestCase):
     def test_studio_wording_compiles_beside_the_base_text(self):
         catalogs.generate(self.root);generated=(self.root/'firmware/main/language/buddy_language_data.c').read_text(encoding='utf-8')
         self.assertIn('[BT_YOUR_APPS_AND_YOUR_CRAB] = studio_0_your_apps_and_your_crab',generated)
-        self.assertIn('text_0_your_apps_and_your_crab[] = "Your apps and your cat"',generated)
+        self.assertIn('text_0_your_apps_and_your_crab[] = "Your apps and your crab"',generated)
+    def test_cat_wording_covers_every_crab_caption(self):
+        self.assertEqual(set(self.en['display_cat']),set(self.pl['display_cat']))
+        for pack in (self.en,self.pl):
+            shown=dict(pack['display'],**pack['display_cat'])
+            self.assertEqual([k for k,text in shown.items() if 'crab' in text.lower() or 'krab' in text.lower()],[])
+    def test_mascot_is_chosen_when_compiling(self):
+        catalogs.generate(self.root);generated=(self.root/'firmware/main/language/buddy_language_data.c').read_text(encoding='utf-8')
+        self.assertIn('#ifdef CLAWPAL_MASCOT_CRAB\nstatic const char text_0_your_apps_and_your_crab[] = "Your apps and your crab";\n'
+                      '#else\nstatic const char text_0_your_apps_and_your_crab[] = "Your apps and your cat";\n#endif',generated)
+    def test_missing_cat_wording_falls_back_to_the_english_cat(self):
+        del self.pl['display_cat'];self.save();catalogs.generate(self.root)
+        generated=(self.root/'firmware/main/language/buddy_language_data.c').read_text(encoding='utf-8')
+        self.assertIn('#else\nstatic const char text_1_your_apps_and_your_crab[] = "Your apps and your cat";',generated)
 if __name__=='__main__':unittest.main()
